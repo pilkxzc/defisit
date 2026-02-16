@@ -1,0 +1,849 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yamato | Crypto Trading Platform</title>
+    <link rel="icon" type="image/svg+xml" href="/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-app: #080808;
+            --surface: #141414;
+            --surface-secondary: #1C1C1C;
+            --accent-primary: #FF3B30;
+            --accent-white: #FFFFFF;
+            --text-primary: #FFFFFF;
+            --text-secondary: #A1A1A1;
+            --text-tertiary: #636363;
+            --radius-xl: 32px;
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-full: 9999px;
+            --gap-xl: 80px;
+            --gap-md: 40px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-app);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Header */
+        .landing-header {
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(8, 8, 8, 0.8);
+            backdrop-filter: blur(12px);
+        }
+
+        .brand-pill {
+            background: var(--surface);
+            padding: 10px 20px;
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover {
+            color: var(--text-primary);
+        }
+
+        .btn-outline {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 10px 24px;
+            border-radius: var(--radius-full);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .btn-primary {
+            background: var(--accent-primary);
+            color: white;
+            padding: 12px 28px;
+            border-radius: var(--radius-full);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding-top: 180px;
+            padding-bottom: 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 30%, rgba(255, 59, 48, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* 3D Cube Animation */
+        .cube-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 400px;
+            perspective: 1200px;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotateCube 20s infinite linear;
+        }
+
+        .cube-face {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: transparent;
+            display: grid;
+            grid-template-columns: repeat(16, 1fr);
+            grid-template-rows: repeat(16, 1fr);
+            font-size: 14px;
+            line-height: 1;
+            font-weight: bold;
+            border: 2px solid var(--accent-primary);
+            backface-visibility: hidden;
+            font-family: 'Courier New', monospace;
+        }
+
+        .cube-face-front { transform: rotateY(0deg) translateZ(200px); }
+        .cube-face-back { transform: rotateY(180deg) translateZ(200px); }
+        .cube-face-right { transform: rotateY(90deg) translateZ(200px); }
+        .cube-face-left { transform: rotateY(-90deg) translateZ(200px); }
+        .cube-face-top { transform: rotateX(90deg) translateZ(200px); }
+        .cube-face-bottom { transform: rotateX(-90deg) translateZ(200px); }
+
+        .cube-char {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--accent-primary);
+            opacity: 0.6;
+        }
+
+        .cube-char.highlight {
+            color: #10B981;
+            opacity: 1;
+        }
+
+        .cube-char.dim {
+            color: #333;
+            opacity: 0.3;
+        }
+
+        @keyframes rotateCube {
+            0% { transform: rotateX(-15deg) rotateY(0deg) rotateZ(5deg); }
+            100% { transform: rotateX(-15deg) rotateY(360deg) rotateZ(5deg); }
+        }
+
+        /* Floating Elements */
+        .floater {
+            position: absolute;
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--accent-primary);
+            opacity: 0.1;
+            font-family: 'Courier New', monospace;
+            animation: float 8s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+
+        .hero h1 {
+            font-size: 72px;
+            font-weight: 800;
+            letter-spacing: -2px;
+            margin-bottom: 24px;
+            line-height: 1.1;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 span {
+            color: var(--accent-primary);
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 80px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-tertiary);
+            margin-top: 8px;
+        }
+
+        /* Ticker */
+        .market-ticker {
+            background: var(--surface);
+            padding: 20px 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .ticker-track {
+            display: flex;
+            gap: 60px;
+            animation: scroll 40s linear infinite;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .ticker-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ticker-name { font-weight: 700; font-size: 14px; }
+        .ticker-price { font-weight: 500; font-size: 14px; }
+        .ticker-up { color: #10B981; }
+        .ticker-down { color: #EF4444; }
+
+        /* Features */
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-label {
+            color: var(--accent-primary);
+            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-bottom: var(--gap-xl);
+        }
+
+        .feature-card {
+            background: var(--surface);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: rgba(255, 59, 48, 0.3);
+            transform: translateY(-8px);
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--surface-secondary);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-primary);
+            margin-bottom: 24px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 16px;
+            font-size: 20px;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* Steps */
+        .step-list {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            position: relative;
+        }
+
+        .step-item {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .step-num {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            margin: 0 auto 20px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 120px 0;
+            text-align: center;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, #1C1C1C 0%, #080808 100%);
+            padding: 80px;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 59, 48, 0.1) 0%, transparent 50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        /* Footer */
+        .footer {
+            padding: 60px 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-tertiary);
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .step-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .hero h1 {
+                font-size: 48px;
+            }
+            .cube-container {
+                width: 300px;
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .step-list {
+                grid-template-columns: 1fr;
+            }
+            .stats-bar {
+                flex-direction: column;
+                gap: 30px;
+            }
+            .hero h1 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="landing-header">
+        <div class="container" style="display: flex; width: 100%; justify-content: space-between; align-items: center;">
+            <div class="brand-pill">
+                <img src="/logo.svg" style="width: 24px; height: 24px; border-radius: 50%;" alt="Yamato">
+                YAMATO
+            </div>
+            <nav class="nav-links">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="https://t.me/yamatosupport" class="nav-link" target="_blank">Support</a>
+            </nav>
+            <div style="display: flex; gap: 16px;">
+                <a href="/login" class="btn-outline">Log In</a>
+                <a href="/login" class="btn-primary">Get Started</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section with 3D Cube -->
+        <section class="hero">
+            <div class="hero-bg"></div>
+
+            <!-- Floating Elements -->
+            <div class="floater" style="top: 15%; left: 8%;">BTC</div>
+            <div class="floater" style="top: 25%; right: 12%; animation-delay: 1s;">ETH</div>
+            <div class="floater" style="bottom: 20%; left: 15%; animation-delay: 2s;">SOL</div>
+            <div class="floater" style="bottom: 35%; right: 8%; animation-delay: 3s;">DOGE</div>
+
+            <!-- 3D Cube -->
+            <div class="cube-container">
+                <div class="cube" id="heroCube">
+                    <div class="cube-face cube-face-front"></div>
+                    <div class="cube-face cube-face-back"></div>
+                    <div class="cube-face cube-face-right"></div>
+                    <div class="cube-face cube-face-left"></div>
+                    <div class="cube-face cube-face-top"></div>
+                    <div class="cube-face cube-face-bottom"></div>
+                </div>
+            </div>
+
+            <div class="container">
+                <h1>Trade Crypto with<br><span>Binance Integration</span></h1>
+                <p>Connect your Binance account and trade futures directly. Real-time prices, automated bots, and portfolio tracking in one platform.</p>
+
+                <div class="hero-buttons">
+                    <a href="/login" class="btn-primary" style="padding: 16px 40px; font-size: 16px;">
+                        Start Trading Free
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                    <a href="#features" class="btn-outline" style="padding: 16px 40px; font-size: 16px;">
+                        Learn More
+                    </a>
+                </div>
+
+                <div class="stats-bar">
+                    <div class="stat-item">
+                        <div class="stat-value">8+</div>
+                        <div class="stat-label">Cryptocurrencies</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">Live</div>
+                        <div class="stat-label">Binance Prices</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">24/7</div>
+                        <div class="stat-label">Bot Trading</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Ticker -->
+        <div class="market-ticker">
+            <div class="ticker-track" id="ticker-track">
+                <div class="ticker-item" id="ticker-loading">
+                    <span class="ticker-name" style="color: var(--text-secondary);">Loading live Binance prices...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <section style="padding: 100px 0;" id="features">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">Features</span>
+                    <h2 style="font-size: 40px; font-weight: 700;">What You Can Do</h2>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                            </svg>
+                        </div>
+                        <h3>Live Binance Prices</h3>
+                        <p>Real-time cryptocurrency prices directly from Binance API. Track BTC, ETH, SOL, DOGE and more with automatic updates every 10 seconds.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="3" y1="9" x2="21" y2="9"></line>
+                                <line x1="9" y1="21" x2="9" y2="9"></line>
+                            </svg>
+                        </div>
+                        <h3>Trading Bots</h3>
+                        <p>Connect your Binance Futures account and set up automated trading bots. Test strategies or trade live with real funds.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+                                <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+                            </svg>
+                        </div>
+                        <h3>Portfolio Tracking</h3>
+                        <p>Monitor your holdings, track performance over time, and view detailed allocation charts. All your crypto data in one dashboard.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                        </div>
+                        <h3>Secure Authentication</h3>
+                        <p>Two-factor authentication (2FA) support with Google Authenticator. Your account is protected with industry-standard security.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                            </svg>
+                        </div>
+                        <h3>Real-time Notifications</h3>
+                        <p>Get instant alerts for trades, bot activity, and account events. Stay informed with our real-time notification system.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                <line x1="8" y1="21" x2="16" y2="21"></line>
+                                <line x1="12" y1="17" x2="12" y2="21"></line>
+                            </svg>
+                        </div>
+                        <h3>Demo Account</h3>
+                        <p>Practice trading without risk. Every account comes with a demo mode so you can test strategies before going live.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section style="padding: 100px 0; background: #0c0c0c;" id="how-it-works">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">How It Works</span>
+                    <h2 style="font-size: 40px; font-weight: 700;">Get Started in 4 Steps</h2>
+                </div>
+
+                <div class="step-list">
+                    <div class="step-item">
+                        <div class="step-num">1</div>
+                        <h4 style="margin-bottom: 12px;">Create Account</h4>
+                        <p style="color: var(--text-secondary); font-size: 14px;">Sign up with your email and password. Takes less than a minute.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">2</div>
+                        <h4 style="margin-bottom: 12px;">Connect Binance</h4>
+                        <p style="color: var(--text-secondary); font-size: 14px;">Add your Binance API keys to enable trading bots and live data.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">3</div>
+                        <h4 style="margin-bottom: 12px;">Configure Bot</h4>
+                        <p style="color: var(--text-secondary); font-size: 14px;">Set up your trading bot with your preferred symbol and strategy.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">4</div>
+                        <h4 style="margin-bottom: 12px;">Start Trading</h4>
+                        <p style="color: var(--text-secondary); font-size: 14px;">Monitor your bot's performance and manage trades from the dashboard.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="container">
+                <div class="cta-box">
+                    <h2 style="font-size: 48px; font-weight: 800; margin-bottom: 24px; position: relative; z-index: 1;">Ready to start?</h2>
+                    <p style="color: var(--text-secondary); max-width: 500px; margin: 0 auto 40px; position: relative; z-index: 1;">Create your free account and explore the platform. No credit card required.</p>
+                    <a href="/login" class="btn-primary" style="padding: 20px 60px; font-size: 18px; position: relative; z-index: 1;">Create Free Account</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer container">
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div class="brand-pill" style="width: fit-content; background: transparent; padding: 0; border: none;">
+                <img src="/logo.svg" style="width: 20px; height: 20px; border-radius: 50%;" alt="Yamato">
+                YAMATO
+            </div>
+            <p>© 2026 Yamato. All rights reserved.</p>
+        </div>
+        <div style="display: flex; gap: 60px;">
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <span style="color: white; font-weight: 700; margin-bottom: 8px;">Platform</span>
+                <a href="/dashboard" style="color: inherit; text-decoration: none;">Dashboard</a>
+                <a href="/portfolio" style="color: inherit; text-decoration: none;">Portfolio</a>
+                <a href="/bots" style="color: inherit; text-decoration: none;">Trading Bots</a>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <span style="color: white; font-weight: 700; margin-bottom: 8px;">Support</span>
+                <a href="https://t.me/yamatosupport" style="color: inherit; text-decoration: none;" target="_blank">Telegram</a>
+                <a href="mailto:support@yamato.com" style="color: inherit; text-decoration: none;">Email</a>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="/js/app.js"></script>
+    <script>
+        // Check if user is logged in and redirect to dashboard
+        async function checkAuthAndRedirect() {
+            try {
+                const response = await fetch('/api/auth/me', { credentials: 'include' });
+                if (response.ok) {
+                    const user = await response.json();
+                    if (user && user.id) {
+                        window.location.href = '/dashboard';
+                        return true;
+                    }
+                }
+            } catch (error) {
+                // Network error - silently ignore
+            }
+            return false;
+        }
+
+        checkAuthAndRedirect();
+
+        // Initialize 3D Cube
+        function initCube() {
+            const chars = ['X', 'Y', 'Z', '0', '1', '/', '\\', '#', '%', 'B', 'T', 'C'];
+            const faces = document.querySelectorAll('.cube-face');
+
+            faces.forEach(face => {
+                for (let i = 0; i < 256; i++) {
+                    const span = document.createElement('span');
+                    span.classList.add('cube-char');
+                    span.innerText = chars[Math.floor(Math.random() * chars.length)];
+
+                    const rand = Math.random();
+                    if (rand > 0.85) span.classList.add('highlight');
+                    else if (rand < 0.4) span.classList.add('dim');
+
+                    face.appendChild(span);
+                }
+            });
+
+            // Animate random characters
+            setInterval(() => {
+                faces.forEach(face => {
+                    const cells = face.children;
+                    for (let i = 0; i < 5; i++) {
+                        const idx = Math.floor(Math.random() * cells.length);
+                        if (cells[idx]) {
+                            cells[idx].innerText = chars[Math.floor(Math.random() * chars.length)];
+                        }
+                    }
+                });
+            }, 100);
+        }
+
+        initCube();
+
+        // Binance API ticker integration
+        const CRYPTO_SYMBOLS = [
+            { symbol: 'BTCUSDT', name: 'BTC/USD' },
+            { symbol: 'ETHUSDT', name: 'ETH/USD' },
+            { symbol: 'SOLUSDT', name: 'SOL/USD' },
+            { symbol: 'ADAUSDT', name: 'ADA/USD' },
+            { symbol: 'DOGEUSDT', name: 'DOGE/USD' },
+            { symbol: 'DOTUSDT', name: 'DOT/USD' },
+            { symbol: 'XRPUSDT', name: 'XRP/USD' },
+            { symbol: 'AVAXUSDT', name: 'AVAX/USD' }
+        ];
+
+        function formatPrice(price) {
+            const num = parseFloat(price);
+            if (num >= 1000) return '$' + num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            if (num >= 1) return '$' + num.toFixed(2);
+            return '$' + num.toFixed(4);
+        }
+
+        function formatChange(change) {
+            const num = parseFloat(change);
+            const sign = num >= 0 ? '+' : '';
+            return sign + num.toFixed(2) + '%';
+        }
+
+        function createTickerItem(name, price, change) {
+            const isUp = parseFloat(change) >= 0;
+            return `
+                <div class="ticker-item">
+                    <span class="ticker-name">${name}</span>
+                    <span class="ticker-price">${formatPrice(price)}</span>
+                    <span class="${isUp ? 'ticker-up' : 'ticker-down'}">${formatChange(change)}</span>
+                </div>
+            `;
+        }
+
+        async function fetchBinancePrices() {
+            try {
+                const symbols = CRYPTO_SYMBOLS.map(s => s.symbol);
+                const response = await fetch(`https://api.binance.com/api/v3/ticker/24hr?symbols=${JSON.stringify(symbols)}`);
+                const data = await response.json();
+
+                const tickerTrack = document.getElementById('ticker-track');
+                let html = '';
+
+                data.forEach(ticker => {
+                    const crypto = CRYPTO_SYMBOLS.find(s => s.symbol === ticker.symbol);
+                    if (crypto) {
+                        html += createTickerItem(crypto.name, ticker.lastPrice, ticker.priceChangePercent);
+                    }
+                });
+
+                tickerTrack.innerHTML = html + html;
+
+            } catch (error) {
+                console.error('Failed to fetch Binance prices:', error);
+                const tickerTrack = document.getElementById('ticker-track');
+                let html = '';
+                CRYPTO_SYMBOLS.forEach(crypto => {
+                    html += createTickerItem(crypto.name, '---', '0.00');
+                });
+                tickerTrack.innerHTML = html + html;
+            }
+        }
+
+        fetchBinancePrices();
+        setInterval(fetchBinancePrices, 10000);
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

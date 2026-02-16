@@ -1,0 +1,1056 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Yamato - Trading Bots</title>
+    <link rel="icon" type="image/svg+xml" href="/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            --bg-app: #080808;
+            --surface: #141414; 
+            --surface-secondary: #1C1C1C; 
+            --accent-primary: #FF3B30; 
+            --accent-white: #FFFFFF; 
+            --text-primary: #FFFFFF;
+            --text-secondary: #A1A1A1;
+            --text-tertiary: #636363;
+            --radius-xl: 32px; 
+            --radius-lg: 24px; 
+            --radius-md: 16px; 
+            --radius-full: 9999px; 
+            --gap-md: 20px;
+            --gap-sm: 12px;
+            --shadow-soft: 0 12px 32px rgba(0,0,0,0.4);
+            --shadow-card: 0 4px 12px rgba(0,0,0,0.2);
+            --color-up: #10B981;
+            --color-down: #EF4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-app);
+            color: var(--text-primary);
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+            padding: var(--gap-md);
+        }
+
+        .app-container {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            grid-template-rows: 80px 1fr;
+            gap: var(--gap-md);
+            width: 100%;
+            height: 100%;
+        }
+
+        .nav-sidebar {
+            grid-row: 1 / -1;
+            grid-column: 1;
+            background: var(--surface);
+            border-radius: var(--radius-full);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 0;
+            gap: 24px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-item {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-tertiary);
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-item.active {
+            background: var(--accent-primary); 
+            color: var(--accent-white);
+        }
+
+        .header-bar {
+            grid-column: 2;
+            grid-row: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-pill {
+            background: var(--surface);
+            padding: 12px 24px;
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 18px;
+            box-shadow: var(--shadow-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .user-pill {
+            background: var(--accent-primary); 
+            padding: 8px 8px 8px 24px;
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: var(--shadow-soft);
+            color: white;
+            font-weight: 600;
+        }
+
+        .user-avatar {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #1C1C1C 0%, #2a2a2a 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--text-primary);
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .main-content {
+            grid-column: 2;
+            grid-row: 2;
+            display: flex;
+            flex-direction: column;
+            gap: var(--gap-md);
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+        .main-content::-webkit-scrollbar { display: none; }
+
+        .bots-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 8px;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .btn-create {
+            background: var(--accent-primary);
+            color: white;
+            padding: 12px 28px;
+            border-radius: var(--radius-full);
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+        .btn-create:hover { opacity: 0.9; transform: translateY(-1px); }
+
+        .bots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: var(--gap-md);
+        }
+
+        .bot-card {
+            background: var(--surface);
+            border-radius: var(--radius-xl);
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .bot-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .bot-info {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .bot-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: var(--surface-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .bot-name { font-size: 18px; font-weight: 700; }
+        .bot-type { font-size: 12px; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.5px; }
+
+        
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #333;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider { background-color: var(--color-up); }
+        input:checked + .slider:before { transform: translateX(20px); }
+
+        .bot-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            background: var(--surface-secondary);
+            border-radius: var(--radius-md);
+            padding: 16px;
+        }
+
+        .stat-item { display: flex; flex-direction: column; gap: 4px; }
+        .stat-label { font-size: 11px; color: var(--text-tertiary); font-weight: 600; }
+        .stat-value { font-size: 16px; font-weight: 700; }
+        .stat-value.up { color: var(--color-up); }
+        .stat-value.down { color: var(--color-down); }
+
+        .bot-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .config-link {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+        .config-link:hover { color: var(--text-primary); }
+
+        .clickable-item {
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .clickable-item:hover {
+            opacity: 0.8;
+        }
+
+        .status-badge {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+            text-transform: uppercase;
+        }
+        .status-active { background: rgba(16, 185, 129, 0.1); color: var(--color-up); }
+        .status-inactive { background: rgba(255, 255, 255, 0.05); color: var(--text-tertiary); }
+
+        svg { stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+        /* Bot Activity Log Styles */
+        .bot-activity {
+            background: var(--bg-app);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            margin-top: 12px;
+            max-height: 150px;
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+        .bot-activity::-webkit-scrollbar { display: none; }
+
+        .activity-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .activity-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .live-indicator {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 10px;
+            color: var(--color-up);
+            font-weight: 600;
+        }
+
+        .live-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--color-up);
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .activity-log {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .log-entry {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 11px;
+            padding: 6px 8px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 6px;
+        }
+
+        .log-time {
+            color: var(--text-tertiary);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .log-action {
+            color: var(--text-secondary);
+            flex: 1;
+        }
+
+        .log-action .buy { color: var(--color-up); font-weight: 600; }
+        .log-action .sell { color: var(--color-down); font-weight: 600; }
+        .log-action .signal { color: #8CA8FF; font-weight: 600; }
+        .log-action .price { color: var(--text-primary); font-weight: 600; }
+
+        .log-profit {
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .log-profit.positive { color: var(--color-up); }
+        .log-profit.negative { color: var(--color-down); }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-card {
+            background: var(--surface);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-xl);
+            padding: 48px;
+            max-width: 520px;
+            width: 90%;
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: scale(1);
+        }
+
+        .modal-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(255, 59, 48, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+        }
+
+        .modal-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .modal-text {
+            font-size: 16px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+
+        .modal-btn {
+            background: var(--accent-primary);
+            color: white;
+            padding: 14px 32px;
+            border-radius: var(--radius-full);
+            border: none;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .modal-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+    </style>
+    <link rel="stylesheet" href="/css/nav-fix.css">
+</head>
+<body vid="9">
+
+    <div class="app-container" vid="10">
+        
+        <nav class="nav-sidebar" vid="11">
+            <a href="/dashboard" class="nav-item" vid="12">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" vid="13"><rect x="3" y="3" width="7" height="7" vid="14"></rect><rect x="14" y="3" width="7" height="7" vid="15"></rect><rect x="14" y="14" width="7" height="7" vid="16"></rect><rect x="3" y="14" width="7" height="7" vid="17"></rect></svg>
+            </a>
+            <a href="/portfolio" class="nav-item" vid="18">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" vid="19"><path d="M21.21 15.89A10 10 0 1 1 8 2.83" vid="20"></path><path d="M22 12A10 10 0 0 0 12 2v10z" vid="21"></path></svg>
+            </a>
+            <a href="/bots" class="nav-item active" vid="22">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" vid="23"><path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4" vid="24"></path><path d="M4 6v12c0 1.1.9 2 2 2h14v-4" vid="25"></path><path d="M18 12a2 2 0 0 0-2 2c0 1.1.9 2 2 2h4v-4h-4z" vid="26"></path></svg>
+            </a>
+            <a href="/news" class="nav-item" title="News">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path><path d="M18 14h-8"></path><path d="M15 18h-5"></path><path d="M10 6h8v4h-8V6Z"></path></svg>
+            </a>
+            <a href="/subscriptions" class="nav-item" title="Subscriptions">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </a>
+            <a href="/admin" class="nav-item admin-nav-item" id="adminNavLink" style="display: none;" title="Admin Panel">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </a>
+            <a href="/profile" class="nav-item" style="margin-top: auto" vid="27">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" vid="28"><circle cx="12" cy="12" r="3" vid="29"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" vid="30"></path></svg>
+            </a>
+        </nav>
+
+        <header class="header-bar" vid="33">
+            <div class="brand-pill" vid="34">
+                <img src="/logo.svg" style="width: 24px; height: 24px; border-radius: 50%;" alt="Yamato" vid="35">
+                YAMATO
+            </div>
+            
+            <div class="user-pill" vid="36">
+                <span vid="37">$0.00</span>
+                <div class="user-avatar" id="userAvatar" vid="38">U</div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="margin-left: -8px" vid="40"><circle cx="12" cy="12" r="1" vid="41"></circle><circle cx="12" cy="5" r="1" vid="42"></circle><circle cx="12" cy="19" r="1" vid="43"></circle></svg>
+            </div>
+        </header>
+
+        <main class="main-content" vid="44">
+            
+            <div class="bots-header" vid="45">
+                <div vid="46">
+                    <div class="page-title" vid="47">Trading Bots</div>
+                    <div style="color: var(--text-tertiary); font-size: 14px; margin-top: 4px;" vid="48">Automated strategies for consistent market performance</div>
+                </div>
+                <button class="btn-create" vid="49" id="createBotBtn" style="display: none;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" vid="50"><path d="M12 5v14M5 12h14" vid="51"></path></svg>
+                    Create New Bot
+                </button>
+            </div>
+
+            <div class="bots-grid" vid="52">
+                <!-- Bots will be loaded dynamically from API -->
+                <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--text-tertiary);">
+                    <div class="spinner" style="margin: 0 auto 16px;"></div>
+                    Loading bots...
+                </div>
+            </div>
+
+            
+            <div class="card" style="margin-top: 20px;" vid="146">
+                <div style="font-size: 18px; font-weight: 700; margin-bottom: 24px;" vid="147">Collective Bot Performance</div>
+                <div style="display: flex; gap: 48px; align-items: flex-end;" vid="148">
+                    <div vid="149">
+                        <div style="font-size: 11px; color: var(--text-tertiary); font-weight: 600; text-transform: uppercase;" vid="150">Total P/L (Live Bots)</div>
+                        <div style="font-size: 32px; font-weight: 700; color: var(--color-up); margin-top: 4px;" vid="151" data-total-pl>$0.00</div>
+                    </div>
+                    <div vid="152">
+                        <div style="font-size: 11px; color: var(--text-tertiary); font-weight: 600; text-transform: uppercase;" vid="153">Active Allocation</div>
+                        <div style="font-size: 24px; font-weight: 700; margin-top: 4px;" vid="154" data-active-allocation>$0.00</div>
+                    </div>
+                    <div style="flex: 1; height: 60px; background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.1), transparent); border-radius: var(--radius-md); position: relative; overflow: hidden;" vid="155">
+                        <div style="position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: var(--color-up);" vid="156"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Create Bot Modal -->
+    <div class="modal-overlay" id="createBotModal">
+        <div class="modal-card" style="max-width: 500px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                <div class="modal-title" style="margin: 0;">Create Binance Bot</div>
+                <button onclick="closeCreateModal()" style="background: var(--surface-secondary); border: none; width: 36px; height: 36px; border-radius: 50%; color: var(--text-secondary); cursor: pointer;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <form id="createBotForm">
+                <div style="margin-bottom: 16px;">
+                    <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px;">Bot Name</label>
+                    <input type="text" id="botName" required placeholder="My Futures Bot" style="width: 100%; padding: 12px 16px; background: var(--surface-secondary); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-md); color: white; font-size: 14px;">
+                </div>
+                <div style="margin-bottom: 16px;">
+                    <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px;">Binance API Key (Read-only)</label>
+                    <input type="text" id="apiKey" required placeholder="Your Binance API Key" style="width: 100%; padding: 12px 16px; background: var(--surface-secondary); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-md); color: white; font-size: 14px;">
+                </div>
+                <div style="margin-bottom: 16px;">
+                    <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px;">API Secret</label>
+                    <input type="password" id="apiSecret" required placeholder="Your API Secret" style="width: 100%; padding: 12px 16px; background: var(--surface-secondary); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-md); color: white; font-size: 14px;">
+                </div>
+                <div style="margin-bottom: 16px;">
+                    <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px;">Mode</label>
+                    <select id="botMode" style="width: 100%; padding: 12px 16px; background: var(--surface-secondary); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-md); color: white; font-size: 14px;">
+                        <option value="test">Test Mode (Paper Trading)</option>
+                        <option value="bot">Bot Mode (Live Monitoring)</option>
+                    </select>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 12px;">Display Settings</label>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                        <label style="display: flex; align-items: center; gap: 8px; padding: 10px; background: var(--surface-secondary); border-radius: 8px; cursor: pointer;">
+                            <input type="checkbox" id="showPositions" checked style="width: 18px; height: 18px;">
+                            <span style="font-size: 13px;">Positions</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; padding: 10px; background: var(--surface-secondary); border-radius: 8px; cursor: pointer;">
+                            <input type="checkbox" id="showLimits" checked style="width: 18px; height: 18px;">
+                            <span style="font-size: 13px;">Limit Orders</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; padding: 10px; background: var(--surface-secondary); border-radius: 8px; cursor: pointer;">
+                            <input type="checkbox" id="showStops" checked style="width: 18px; height: 18px;">
+                            <span style="font-size: 13px;">Stop Orders</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; padding: 10px; background: var(--surface-secondary); border-radius: 8px; cursor: pointer;">
+                            <input type="checkbox" id="showTakeProfits" checked style="width: 18px; height: 18px;">
+                            <span style="font-size: 13px;">Take Profits</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; padding: 10px; background: var(--surface-secondary); border-radius: 8px; cursor: pointer;">
+                            <input type="checkbox" id="showTrades" checked style="width: 18px; height: 18px;">
+                            <span style="font-size: 13px;">Recent Trades</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; padding: 10px; background: var(--surface-secondary); border-radius: 8px; cursor: pointer;">
+                            <input type="checkbox" id="showIncome" checked style="width: 18px; height: 18px;">
+                            <span style="font-size: 13px;">Income History</span>
+                        </label>
+                    </div>
+                </div>
+                <div id="createBotError" style="color: #EF4444; text-align: center; margin-bottom: 12px; font-size: 14px; display: none;"></div>
+                <button type="submit" class="modal-btn" id="createBotSubmit" style="width: 100%;">Create Bot</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bot Details Modal -->
+    <div class="modal-overlay" id="botDetailsModal">
+        <div class="modal-card" style="max-width: 900px; max-height: 90vh; overflow-y: auto;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; position: sticky; top: 0; background: var(--surface); padding-bottom: 16px; z-index: 10;">
+                <div>
+                    <div class="modal-title" style="margin: 0;" id="botDetailsName">Bot Details</div>
+                    <div style="font-size: 12px; color: var(--text-tertiary); margin-top: 4px;" id="botDetailsMode">Mode: Test</div>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <button onclick="refreshBotData()" style="background: var(--accent-primary); border: none; padding: 8px 16px; border-radius: var(--radius-full); color: white; font-weight: 600; cursor: pointer;">
+                        Refresh
+                    </button>
+                    <button onclick="closeBotDetails()" style="background: var(--surface-secondary); border: none; width: 36px; height: 36px; border-radius: 50%; color: var(--text-secondary); cursor: pointer;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Account Summary -->
+            <div id="accountSummary" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px;">
+                <div style="background: var(--surface-secondary); padding: 16px; border-radius: 12px;">
+                    <div style="font-size: 11px; color: var(--text-tertiary); text-transform: uppercase;">Wallet Balance</div>
+                    <div style="font-size: 20px; font-weight: 700;" id="walletBalance">$0.00</div>
+                </div>
+                <div style="background: var(--surface-secondary); padding: 16px; border-radius: 12px;">
+                    <div style="font-size: 11px; color: var(--text-tertiary); text-transform: uppercase;">Unrealized PNL</div>
+                    <div style="font-size: 20px; font-weight: 700;" id="unrealizedPnl">$0.00</div>
+                </div>
+                <div style="background: var(--surface-secondary); padding: 16px; border-radius: 12px;">
+                    <div style="font-size: 11px; color: var(--text-tertiary); text-transform: uppercase;">Margin Balance</div>
+                    <div style="font-size: 20px; font-weight: 700;" id="marginBalance">$0.00</div>
+                </div>
+                <div style="background: var(--surface-secondary); padding: 16px; border-radius: 12px;">
+                    <div style="font-size: 11px; color: var(--text-tertiary); text-transform: uppercase;">Available</div>
+                    <div style="font-size: 20px; font-weight: 700;" id="availableBalance">$0.00</div>
+                </div>
+            </div>
+
+            <!-- Positions -->
+            <div id="positionsSection" style="margin-bottom: 24px;">
+                <div style="font-size: 14px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                    Open Positions
+                </div>
+                <div id="positionsList" style="background: var(--surface-secondary); border-radius: 12px; overflow: hidden;"></div>
+            </div>
+
+            <!-- Limit Orders -->
+            <div id="limitsSection" style="margin-bottom: 24px;">
+                <div style="font-size: 14px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                    Limit Orders
+                </div>
+                <div id="limitsList" style="background: var(--surface-secondary); border-radius: 12px; overflow: hidden;"></div>
+            </div>
+
+            <!-- Stop Orders -->
+            <div id="stopsSection" style="margin-bottom: 24px;">
+                <div style="font-size: 14px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line></svg>
+                    Stop Orders
+                </div>
+                <div id="stopsList" style="background: var(--surface-secondary); border-radius: 12px; overflow: hidden;"></div>
+            </div>
+
+            <!-- Take Profit Orders -->
+            <div id="takeProfitsSection" style="margin-bottom: 24px;">
+                <div style="font-size: 14px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                    Take Profit Orders
+                </div>
+                <div id="takeProfitsList" style="background: var(--surface-secondary); border-radius: 12px; overflow: hidden;"></div>
+            </div>
+
+            <!-- Recent Trades -->
+            <div id="tradesSection" style="margin-bottom: 24px;">
+                <div style="font-size: 14px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="1 4 1 10 7 10"></polyline><polyline points="23 20 23 14 17 14"></polyline><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path></svg>
+                    Recent Trades
+                </div>
+                <div id="tradesList" style="background: var(--surface-secondary); border-radius: 12px; overflow: hidden; max-height: 300px; overflow-y: auto;"></div>
+            </div>
+
+            <!-- Income History -->
+            <div id="incomeSection">
+                <div style="font-size: 14px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                    Income History
+                </div>
+                <div id="incomeList" style="background: var(--surface-secondary); border-radius: 12px; overflow: hidden; max-height: 300px; overflow-y: auto;"></div>
+            </div>
+
+            <div id="botDetailsLoading" style="display: none; text-align: center; padding: 40px; color: var(--text-tertiary);">
+                <div style="width: 32px; height: 32px; border: 3px solid var(--surface-secondary); border-top-color: var(--accent-primary); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 12px;"></div>
+                Loading bot data...
+            </div>
+            <div id="botDetailsError" style="display: none; text-align: center; padding: 40px; color: #EF4444;"></div>
+        </div>
+    </div>
+
+    <style>
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .data-row { display: grid; grid-template-columns: 100px 1fr 100px 100px 100px; gap: 12px; padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.05); align-items: center; font-size: 13px; }
+        .data-row:last-child { border-bottom: none; }
+        .data-row.header { font-size: 11px; color: var(--text-tertiary); text-transform: uppercase; font-weight: 600; }
+        .long { color: #10B981; }
+        .short { color: #EF4444; }
+        .empty-data { padding: 24px; text-align: center; color: var(--text-tertiary); font-size: 13px; }
+    </style>
+
+    <script>
+        let currentBotId = null;
+        let currentBotSettings = {};
+
+        function openCreateModal() {
+            document.getElementById('createBotModal').classList.add('active');
+        }
+
+        function closeCreateModal() {
+            document.getElementById('createBotModal').classList.remove('active');
+            document.getElementById('createBotForm').reset();
+            document.getElementById('createBotError').style.display = 'none';
+        }
+
+        function openBotDetails(botId) {
+            currentBotId = botId;
+            document.getElementById('botDetailsModal').classList.add('active');
+            loadBotData(botId);
+        }
+
+        function closeBotDetails() {
+            document.getElementById('botDetailsModal').classList.remove('active');
+            currentBotId = null;
+        }
+
+        async function loadBotData(botId) {
+            const loading = document.getElementById('botDetailsLoading');
+            const error = document.getElementById('botDetailsError');
+
+            loading.style.display = 'block';
+            error.style.display = 'none';
+
+            // Hide all sections while loading
+            ['accountSummary', 'positionsSection', 'limitsSection', 'stopsSection', 'takeProfitsSection', 'tradesSection', 'incomeSection'].forEach(id => {
+                document.getElementById(id).style.display = 'none';
+            });
+
+            try {
+                const response = await fetch(`/api/bots/${botId}/data`);
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || 'Failed to load bot data');
+                }
+
+                loading.style.display = 'none';
+                currentBotSettings = data.bot.displaySettings || {};
+
+                // Update header
+                document.getElementById('botDetailsName').textContent = data.bot.name;
+                document.getElementById('botDetailsMode').textContent = `Mode: ${data.bot.mode === 'bot' ? 'Live Monitoring' : 'Test Mode'}`;
+
+                // Update account summary
+                document.getElementById('accountSummary').style.display = 'grid';
+                document.getElementById('walletBalance').textContent = '$' + data.account.totalWalletBalance.toFixed(2);
+                document.getElementById('unrealizedPnl').textContent = (data.account.totalUnrealizedProfit >= 0 ? '+' : '') + '$' + data.account.totalUnrealizedProfit.toFixed(2);
+                document.getElementById('unrealizedPnl').style.color = data.account.totalUnrealizedProfit >= 0 ? '#10B981' : '#EF4444';
+                document.getElementById('marginBalance').textContent = '$' + data.account.totalMarginBalance.toFixed(2);
+                document.getElementById('availableBalance').textContent = '$' + data.account.availableBalance.toFixed(2);
+
+                // Render positions
+                if (currentBotSettings.showPositions !== false) {
+                    document.getElementById('positionsSection').style.display = 'block';
+                    renderPositions(data.positions);
+                }
+
+                // Render limit orders
+                if (currentBotSettings.showLimits !== false) {
+                    document.getElementById('limitsSection').style.display = 'block';
+                    renderLimitOrders(data.limitOrders);
+                }
+
+                // Render stop orders
+                if (currentBotSettings.showStops !== false) {
+                    document.getElementById('stopsSection').style.display = 'block';
+                    renderStopOrders(data.stopOrders);
+                }
+
+                // Render take profit orders
+                if (currentBotSettings.showTakeProfits !== false) {
+                    document.getElementById('takeProfitsSection').style.display = 'block';
+                    renderTakeProfitOrders(data.takeProfitOrders);
+                }
+
+                // Render recent trades
+                if (currentBotSettings.showTrades !== false) {
+                    document.getElementById('tradesSection').style.display = 'block';
+                    renderTrades(data.recentTrades);
+                }
+
+                // Render income history
+                if (currentBotSettings.showIncome !== false) {
+                    document.getElementById('incomeSection').style.display = 'block';
+                    renderIncome(data.incomeHistory);
+                }
+
+            } catch (err) {
+                loading.style.display = 'none';
+                error.style.display = 'block';
+                error.textContent = err.message;
+            }
+        }
+
+        function refreshBotData() {
+            if (currentBotId) loadBotData(currentBotId);
+        }
+
+        function renderPositions(positions) {
+            const container = document.getElementById('positionsList');
+            if (!positions || positions.length === 0) {
+                container.innerHTML = '<div class="empty-data">No open positions</div>';
+                return;
+            }
+            container.innerHTML = `
+                <div class="data-row header">
+                    <div>Symbol</div>
+                    <div>Side</div>
+                    <div>Size</div>
+                    <div>Entry</div>
+                    <div>PNL</div>
+                </div>
+                ${positions.map(p => `
+                    <div class="data-row">
+                        <div style="font-weight: 600;">${p.symbol}</div>
+                        <div class="${p.side.toLowerCase()}">${p.side}</div>
+                        <div>${p.positionAmt}</div>
+                        <div>$${p.entryPrice.toFixed(2)}</div>
+                        <div class="${p.unrealizedProfit >= 0 ? 'long' : 'short'}">${p.unrealizedProfit >= 0 ? '+' : ''}$${p.unrealizedProfit.toFixed(2)}</div>
+                    </div>
+                `).join('')}
+            `;
+        }
+
+        function renderLimitOrders(orders) {
+            const container = document.getElementById('limitsList');
+            if (!orders || orders.length === 0) {
+                container.innerHTML = '<div class="empty-data">No limit orders</div>';
+                return;
+            }
+            container.innerHTML = `
+                <div class="data-row header">
+                    <div>Symbol</div>
+                    <div>Side</div>
+                    <div>Price</div>
+                    <div>Qty</div>
+                    <div>Status</div>
+                </div>
+                ${orders.map(o => `
+                    <div class="data-row">
+                        <div style="font-weight: 600;">${o.symbol}</div>
+                        <div class="${o.side === 'BUY' ? 'long' : 'short'}">${o.side}</div>
+                        <div>$${o.price.toFixed(2)}</div>
+                        <div>${o.quantity}</div>
+                        <div>${o.status}</div>
+                    </div>
+                `).join('')}
+            `;
+        }
+
+        function renderStopOrders(orders) {
+            const container = document.getElementById('stopsList');
+            if (!orders || orders.length === 0) {
+                container.innerHTML = '<div class="empty-data">No stop orders</div>';
+                return;
+            }
+            container.innerHTML = `
+                <div class="data-row header">
+                    <div>Symbol</div>
+                    <div>Side</div>
+                    <div>Stop Price</div>
+                    <div>Qty</div>
+                    <div>Type</div>
+                </div>
+                ${orders.map(o => `
+                    <div class="data-row">
+                        <div style="font-weight: 600;">${o.symbol}</div>
+                        <div class="${o.side === 'BUY' ? 'long' : 'short'}">${o.side}</div>
+                        <div>$${o.stopPrice.toFixed(2)}</div>
+                        <div>${o.quantity}</div>
+                        <div>${o.type}</div>
+                    </div>
+                `).join('')}
+            `;
+        }
+
+        function renderTakeProfitOrders(orders) {
+            const container = document.getElementById('takeProfitsList');
+            if (!orders || orders.length === 0) {
+                container.innerHTML = '<div class="empty-data">No take profit orders</div>';
+                return;
+            }
+            container.innerHTML = `
+                <div class="data-row header">
+                    <div>Symbol</div>
+                    <div>Side</div>
+                    <div>Price</div>
+                    <div>Qty</div>
+                    <div>Type</div>
+                </div>
+                ${orders.map(o => `
+                    <div class="data-row">
+                        <div style="font-weight: 600;">${o.symbol}</div>
+                        <div class="${o.side === 'BUY' ? 'long' : 'short'}">${o.side}</div>
+                        <div>$${o.stopPrice.toFixed(2)}</div>
+                        <div>${o.quantity}</div>
+                        <div>${o.type}</div>
+                    </div>
+                `).join('')}
+            `;
+        }
+
+        function renderTrades(trades) {
+            const container = document.getElementById('tradesList');
+            if (!trades || trades.length === 0) {
+                container.innerHTML = '<div class="empty-data">No recent trades</div>';
+                return;
+            }
+            container.innerHTML = `
+                <div class="data-row header">
+                    <div>Symbol</div>
+                    <div>Side</div>
+                    <div>Price</div>
+                    <div>Qty</div>
+                    <div>PNL</div>
+                </div>
+                ${trades.map(t => `
+                    <div class="data-row">
+                        <div style="font-weight: 600;">${t.symbol}</div>
+                        <div class="${t.side === 'BUY' ? 'long' : 'short'}">${t.side}</div>
+                        <div>$${t.price.toFixed(2)}</div>
+                        <div>${t.quantity}</div>
+                        <div class="${t.realizedPnl >= 0 ? 'long' : 'short'}">${t.realizedPnl >= 0 ? '+' : ''}$${t.realizedPnl.toFixed(2)}</div>
+                    </div>
+                `).join('')}
+            `;
+        }
+
+        function renderIncome(income) {
+            const container = document.getElementById('incomeList');
+            if (!income || income.length === 0) {
+                container.innerHTML = '<div class="empty-data">No income history</div>';
+                return;
+            }
+            container.innerHTML = `
+                <div class="data-row header" style="grid-template-columns: 100px 1fr 100px 150px;">
+                    <div>Symbol</div>
+                    <div>Type</div>
+                    <div>Amount</div>
+                    <div>Time</div>
+                </div>
+                ${income.map(i => `
+                    <div class="data-row" style="grid-template-columns: 100px 1fr 100px 150px;">
+                        <div style="font-weight: 600;">${i.symbol || '-'}</div>
+                        <div>${i.incomeType}</div>
+                        <div class="${i.income >= 0 ? 'long' : 'short'}">${i.income >= 0 ? '+' : ''}$${i.income.toFixed(4)}</div>
+                        <div style="color: var(--text-tertiary);">${new Date(i.time).toLocaleString()}</div>
+                    </div>
+                `).join('')}
+            `;
+        }
+
+        // Create bot form handler
+        document.getElementById('createBotForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const errorEl = document.getElementById('createBotError');
+            const submitBtn = document.getElementById('createBotSubmit');
+
+            const data = {
+                name: document.getElementById('botName').value,
+                apiKey: document.getElementById('apiKey').value,
+                apiSecret: document.getElementById('apiSecret').value,
+                mode: document.getElementById('botMode').value,
+                displaySettings: {
+                    showPositions: document.getElementById('showPositions').checked,
+                    showLimits: document.getElementById('showLimits').checked,
+                    showStops: document.getElementById('showStops').checked,
+                    showTakeProfits: document.getElementById('showTakeProfits').checked,
+                    showTrades: document.getElementById('showTrades').checked,
+                    showIncome: document.getElementById('showIncome').checked
+                }
+            };
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Creating...';
+            errorEl.style.display = 'none';
+
+            try {
+                const response = await fetch('/api/bots/binance', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.error || 'Failed to create bot');
+                }
+
+                closeCreateModal();
+                location.reload(); // Reload to show new bot
+
+            } catch (err) {
+                errorEl.textContent = err.message;
+                errorEl.style.display = 'block';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Create Bot';
+            }
+        });
+
+        // Add click handlers
+        document.addEventListener('DOMContentLoaded', function() {
+            const createBtn = document.querySelector('.btn-create');
+            const addNewBot = document.querySelector('[vid="140"]');
+
+            if (createBtn) createBtn.addEventListener('click', openCreateModal);
+            if (addNewBot) addNewBot.addEventListener('click', openCreateModal);
+
+            // Close on overlay click
+            document.getElementById('createBotModal').addEventListener('click', function(e) {
+                if (e.target === this) closeCreateModal();
+            });
+            document.getElementById('botDetailsModal').addEventListener('click', function(e) {
+                if (e.target === this) closeBotDetails();
+            });
+        });
+    </script>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="/js/app.js"></script>
+</body></html>

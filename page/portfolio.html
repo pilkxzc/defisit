@@ -1,0 +1,903 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Yamato Wallet - Portfolio Overview</title>
+    <link rel="icon" type="image/svg+xml" href="/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            --bg-app: #080808;
+            --surface: #141414; 
+            --surface-secondary: #1C1C1C; 
+            --accent-primary: #FF3B30; 
+            --accent-blue: #8CA8FF; 
+            --accent-white: #FFFFFF; 
+            --text-primary: #FFFFFF;
+            --text-secondary: #A1A1A1;
+            --text-tertiary: #636363;
+            --radius-xl: 32px; 
+            --radius-lg: 24px; 
+            --radius-md: 16px; 
+            --radius-full: 9999px; 
+            --gap-md: 20px;
+            --gap-sm: 12px;
+            --shadow-soft: 0 12px 32px rgba(0,0,0,0.4);
+            --shadow-card: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-app);
+            color: var(--text-primary);
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+            padding: var(--gap-md);
+        }
+
+        .app-container {
+            display: grid;
+            grid-template-columns: 80px 1fr 340px;
+            grid-template-rows: 80px 1fr;
+            gap: var(--gap-md);
+            width: 100%;
+            height: 100%;
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius-xl);
+            padding: 24px;
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .scroll-y {
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+        .scroll-y::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-sidebar {
+            grid-row: 1 / -1;
+            grid-column: 1;
+            background: var(--surface);
+            border-radius: var(--radius-full);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 0;
+            gap: 24px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-item {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-tertiary);
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-item.active {
+            background: var(--accent-primary); 
+            color: var(--accent-white);
+        }
+
+        .nav-item:hover:not(.active) {
+            background: var(--surface-secondary);
+            color: var(--text-primary);
+        }
+
+        .header-bar {
+            grid-column: 2 / -1;
+            grid-row: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-pill {
+            background: var(--surface);
+            padding: 12px 24px;
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 18px;
+            box-shadow: var(--shadow-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .user-pill {
+            background: var(--accent-primary); 
+            padding: 8px 8px 8px 24px;
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: var(--shadow-soft);
+            color: white;
+            font-weight: 600;
+        }
+
+        .user-avatar {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #1C1C1C 0%, #2a2a2a 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--text-primary);
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .main-content {
+            grid-column: 2;
+            grid-row: 2;
+            display: flex;
+            flex-direction: column;
+            gap: var(--gap-md);
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--gap-md);
+        }
+
+        .wallet-card-main {
+            background: var(--surface-secondary);
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            border: 1px solid var(--accent-primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 200px;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .btn-action {
+            flex: 1;
+            height: 52px;
+            border-radius: var(--radius-full);
+            border: none;
+            font-family: inherit;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-deposit { background: var(--accent-primary); color: white; }
+        .btn-withdraw { background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.1); }
+
+        .btn-action:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+        .table-container {
+            flex: 1;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 24px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .history-list {
+            padding: 8px 0;
+        }
+
+        .history-item {
+            display: grid;
+            grid-template-columns: 48px 1fr 1fr 120px;
+            align-items: center;
+            padding: 16px 32px;
+            transition: background 0.2s;
+            cursor: pointer;
+        }
+
+        .history-item:hover {
+            background: rgba(255,255,255,0.02);
+        }
+
+        .tx-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--surface-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+        }
+
+        .tx-icon.incoming { color: #10B981; background: rgba(16, 185, 129, 0.1); }
+        .tx-icon.outgoing { color: #EF4444; background: rgba(239, 68, 68, 0.1); }
+
+        .tx-details { display: flex; flex-direction: column; }
+        .tx-title { font-weight: 600; font-size: 14px; }
+        .tx-date { font-size: 12px; color: var(--text-tertiary); }
+
+        .tx-asset { text-align: right; }
+        .tx-status { text-align: right; font-size: 12px; font-weight: 600; }
+
+        .sidebar-right {
+            grid-column: 3;
+            grid-row: 2;
+            display: flex;
+            flex-direction: column;
+            gap: var(--gap-md);
+        }
+
+        .allocation-card {
+            flex: 0 0 auto;
+        }
+
+        .donut-container {
+            width: 180px;
+            height: 180px;
+            margin: 20px auto;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .donut-svg {
+            transform: rotate(-90deg);
+        }
+
+        .donut-hole {
+            position: absolute;
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        .legend {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+
+        .legend-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+        }
+
+        .dot { width: 8px; height: 8px; border-radius: 50%; }
+
+        .asset-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--surface-secondary);
+            border-radius: var(--radius-md);
+            margin-bottom: 8px;
+        }
+
+        svg {
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+    </style>
+    <link rel="stylesheet" href="/css/nav-fix.css">
+</head>
+<body vid="9">
+
+    <div class="app-container" vid="10">
+        
+        <nav class="nav-sidebar" vid="11">
+            <a href="/dashboard" class="nav-item" vid="12">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" vid="13"><rect x="3" y="3" width="7" height="7" vid="14"></rect><rect x="14" y="3" width="7" height="7" vid="15"></rect><rect x="14" y="14" width="7" height="7" vid="16"></rect><rect x="3" y="14" width="7" height="7" vid="17"></rect></svg>
+            </a>
+            <a href="/portfolio" class="nav-item active" vid="18">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" vid="19"><path d="M21.21 15.89A10 10 0 1 1 8 2.83" vid="20"></path><path d="M22 12A10 10 0 0 0 12 2v10z" vid="21"></path></svg>
+            </a>
+            <a href="/bots" class="nav-item" vid="22">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" vid="23"><path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4" vid="24"></path><path d="M4 6v12c0 1.1.9 2 2 2h14v-4" vid="25"></path><path d="M18 12a2 2 0 0 0-2 2c0 1.1.9 2 2 2h4v-4h-4z" vid="26"></path></svg>
+            </a>
+            <a href="/news" class="nav-item" title="News">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path><path d="M18 14h-8"></path><path d="M15 18h-5"></path><path d="M10 6h8v4h-8V6Z"></path></svg>
+            </a>
+            <a href="/subscriptions" class="nav-item" title="Subscriptions">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </a>
+            <a href="/admin" class="nav-item admin-nav-item" id="adminNavLink" style="display: none;" title="Admin Panel">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </a>
+            <a href="/profile" class="nav-item" style="margin-top: auto" vid="27">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" vid="28"><circle cx="12" cy="12" r="3" vid="29"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" vid="30"></path></svg>
+            </a>
+        </nav>
+
+        <header class="header-bar" vid="31">
+            <div class="brand-pill" vid="32">
+                <img src="/logo.svg" style="width: 24px; height: 24px; border-radius: 50%;" alt="Yamato" vid="33">
+                YAMATO
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <!-- Account Switcher -->
+                <div class="account-switcher" style="display: flex; background: var(--surface); border-radius: var(--radius-full); padding: 4px; border: 1px solid rgba(255,255,255,0.05);">
+                    <button id="demoAccountBtn" onclick="switchAccount('demo')" style="padding: 8px 20px; border-radius: var(--radius-full); border: none; font-weight: 600; font-size: 13px; cursor: pointer; transition: 0.2s; background: #10B981; color: white;">
+                        Demo
+                    </button>
+                    <button id="realAccountBtn" onclick="switchAccount('real')" style="padding: 8px 20px; border-radius: var(--radius-full); border: none; font-weight: 600; font-size: 13px; cursor: pointer; transition: 0.2s; background: transparent; color: var(--text-tertiary);" title="Coming Soon">
+                        Real
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="margin-left: 4px; vertical-align: middle;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    </button>
+                </div>
+
+                <div class="user-pill" vid="34">
+                    <span id="headerBalance" vid="35">$0.00</span>
+                    <div class="user-avatar" id="userAvatar" vid="36">U</div>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="margin-left: -8px" vid="38"><circle cx="12" cy="12" r="1" vid="39"></circle><circle cx="12" cy="5" r="1" vid="40"></circle><circle cx="12" cy="19" r="1" vid="41"></circle></svg>
+                </div>
+            </div>
+        </header>
+
+        <section class="main-content" vid="42">
+            <div class="summary-grid" vid="43">
+                <div class="wallet-card-main" vid="44">
+                    <div vid="45">
+                        <div style="color: var(--text-secondary); font-size: 14px; margin-bottom: 8px;" vid="46">Total Balance</div>
+                        <div style="font-size: 36px; font-weight: 700; color: white" vid="47" data-total-balance>$0.00</div>
+                        <div style="color: #10B981; font-size: 14px; margin-top: 4px; font-weight: 600;" vid="48">0.00% <span style="color: var(--text-tertiary); font-weight: 400;" vid="49">last 30 days</span></div>
+                    </div>
+                    <div class="action-btns" vid="50">
+                        <button class="btn-action btn-deposit" vid="51">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" vid="52"><path d="M7 13l5 5 5-5M12 18V6" vid="53"></path></svg>
+                            Deposit
+                        </button>
+                        <button class="btn-action btn-withdraw" vid="54">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" vid="55"><path d="M7 11l5-5 5 5M12 6v12" vid="56"></path></svg>
+                            Withdraw
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card" style="justify-content: space-between;" vid="57">
+                    <div style="display: flex; justify-content: space-between; align-items: center;" vid="58">
+                        <span style="font-weight: 700; font-size: 16px;" vid="59">Saved Wallets</span>
+                        <button onclick="openAddWalletModal()" style="width: 32px; height: 32px; border-radius: 50%; border: none; background: var(--surface-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)"><path d="M12 5v14M5 12h14"></path></svg>
+                        </button>
+                    </div>
+                    <div class="scroll-y" id="walletsList" style="margin-top: 12px; max-height: 200px;">
+                        <div style="color: var(--text-tertiary); font-size: 13px; text-align: center; padding: 20px;">Loading wallets...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card table-container" vid="75">
+                <div class="table-header" vid="76">
+                    <span style="font-weight: 700; font-size: 18px;" vid="77">Transaction History</span>
+                    <div style="display: flex; align-items: center; gap: 12px;" vid="78">
+                        <span id="accountBadge" style="background: rgba(16, 185, 129, 0.1); color: #10B981; padding: 4px 12px; border-radius: 99px; font-size: 11px; font-weight: 700;">DEMO</span>
+                        <div class="pair-pill" style="background: var(--surface-secondary); padding: 6px 16px; border-radius: 99px; font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid rgba(255,255,255,0.05);" vid="79">All Assets</div>
+                    </div>
+                </div>
+                <div class="scroll-y" id="transactionsList" style="flex: 1;">
+                    <div style="padding: 40px; text-align: center; color: var(--text-tertiary);">
+                        Loading transactions...
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sidebar-right" vid="126">
+            <div class="card allocation-card" vid="127">
+                <span style="font-weight: 700; font-size: 16px;" vid="128">Asset Allocation</span>
+                <div class="donut-container" vid="129">
+                    <svg class="donut-svg" id="allocationChart" width="160" height="160" viewBox="0 0 42 42" vid="130">
+                        <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="var(--surface-secondary)" stroke-width="4"></circle>
+                    </svg>
+                    <div class="donut-hole" vid="135">
+                        <div style="font-weight: 700; color: white; font-size: 18px;" id="assetCount">0 Assets</div>
+                        Total
+                    </div>
+                </div>
+                <div class="legend" id="allocationLegend" vid="137">
+                    <div style="color: var(--text-tertiary); font-size: 12px; text-align: center;">Loading...</div>
+                </div>
+            </div>
+
+            <div class="card" style="flex: 1;" vid="150">
+                <span style="font-weight: 700; font-size: 16px; margin-bottom: 20px;" vid="151">Monthly Performance</span>
+                <div id="performanceBars" style="flex: 1; display: flex; align-items: flex-end; gap: 12px; padding-bottom: 10px; min-height: 120px;">
+                    <div style="flex: 1; background: rgba(255,255,255,0.05); height: 20%; border-radius: 4px;"></div>
+                    <div style="flex: 1; background: rgba(255,255,255,0.05); height: 20%; border-radius: 4px;"></div>
+                    <div style="flex: 1; background: rgba(255,255,255,0.05); height: 20%; border-radius: 4px;"></div>
+                    <div style="flex: 1; background: rgba(255,255,255,0.05); height: 20%; border-radius: 4px;"></div>
+                    <div style="flex: 1; background: rgba(255,255,255,0.05); height: 20%; border-radius: 4px;"></div>
+                    <div style="flex: 1; background: rgba(255,255,255,0.05); height: 20%; border-radius: 4px;"></div>
+                </div>
+                <div id="performanceLabels" style="display: flex; justify-content: space-between; font-size: 10px; color: var(--text-tertiary); margin-top: 10px;">
+                    <span>---</span><span>---</span><span>---</span><span>---</span><span>---</span><span>---</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Add Wallet Modal -->
+    <div id="addWalletModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); z-index: 10000; align-items: center; justify-content: center;">
+        <div style="background: var(--surface); border-radius: var(--radius-xl); padding: 40px; max-width: 440px; width: 90%;">
+            <div style="text-align: center; margin-bottom: 24px;">
+                <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 8px;">Add Wallet</h2>
+                <p style="color: var(--text-secondary); font-size: 14px;">Track your crypto wallet balance</p>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <label style="font-size: 12px; color: var(--text-secondary); display: block; margin-bottom: 8px;">Wallet Name</label>
+                <input type="text" id="walletName" placeholder="My Bitcoin Wallet" style="width: 100%; padding: 14px 20px; background: var(--surface-secondary); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-md); color: white; font-size: 14px;">
+            </div>
+            <div style="margin-bottom: 20px;">
+                <label style="font-size: 12px; color: var(--text-secondary); display: block; margin-bottom: 8px;">Currency</label>
+                <select id="walletCurrency" style="width: 100%; padding: 14px 20px; background: var(--surface-secondary); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-md); color: white; font-size: 14px;">
+                    <option value="BTC">Bitcoin (BTC)</option>
+                    <option value="ETH">Ethereum (ETH)</option>
+                    <option value="SOL">Solana (SOL)</option>
+                </select>
+            </div>
+            <div style="margin-bottom: 24px;">
+                <label style="font-size: 12px; color: var(--text-secondary); display: block; margin-bottom: 8px;">Wallet Address</label>
+                <input type="text" id="walletAddress" placeholder="Enter wallet address" style="width: 100%; padding: 14px 20px; background: var(--surface-secondary); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-md); color: white; font-size: 14px; font-family: monospace;">
+                <div id="walletAddressHint" style="font-size: 11px; color: var(--text-tertiary); margin-top: 8px;">
+                    BTC: starts with 1, 3, or bc1 | ETH: starts with 0x
+                </div>
+            </div>
+            <div id="walletError" style="color: #EF4444; font-size: 13px; text-align: center; margin-bottom: 16px; display: none;"></div>
+            <button onclick="addWallet()" style="width: 100%; padding: 14px; background: var(--accent-primary); color: white; border: none; border-radius: var(--radius-md); font-weight: 700; font-size: 14px; cursor: pointer;">
+                Add Wallet
+            </button>
+            <button onclick="closeAddWalletModal()" style="width: 100%; padding: 14px; background: transparent; color: var(--text-secondary); border: none; border-radius: var(--radius-md); font-weight: 600; font-size: 14px; cursor: pointer; margin-top: 12px;">
+                Cancel
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="/js/app.js"></script>
+    <script>
+        let currentAccount = 'demo';
+        const currencyColors = {
+            'BTC': '#FF3B30',
+            'ETH': '#627EEA',
+            'SOL': '#10B981',
+            'USDT': '#26A17B',
+            'ADA': '#0033AD',
+            'DOT': '#E6007A'
+        };
+
+        const currencyIcons = {
+            'BTC': { bg: '#FFD700', color: 'black', text: 'B' },
+            'ETH': { bg: '#627EEA', color: 'white', text: 'Ξ' },
+            'SOL': { bg: '#10B981', color: 'white', text: 'S' },
+            'USDT': { bg: '#26A17B', color: 'white', text: '$' }
+        };
+
+        // Load account info and transactions
+        async function loadAccountData() {
+            try {
+                const response = await fetch('/api/account/info', { credentials: 'include' });
+                if (response.ok) {
+                    const data = await response.json();
+                    currentAccount = data.activeAccount || 'demo';
+                    updateAccountUI(currentAccount, data.demoBalance, data.realBalance);
+                    loadTransactions();
+                }
+            } catch (error) {
+                console.error('Failed to load account data:', error);
+            }
+        }
+
+        function updateAccountUI(account, demoBalance, realBalance) {
+            const demoBtn = document.getElementById('demoAccountBtn');
+            const realBtn = document.getElementById('realAccountBtn');
+            const badge = document.getElementById('accountBadge');
+            const balanceEl = document.getElementById('headerBalance');
+            const totalBalanceEl = document.querySelector('[data-total-balance]');
+
+            if (account === 'demo') {
+                demoBtn.style.background = '#10B981';
+                demoBtn.style.color = 'white';
+                realBtn.style.background = 'transparent';
+                realBtn.style.color = 'var(--text-tertiary)';
+                badge.textContent = 'DEMO';
+                badge.style.background = 'rgba(16, 185, 129, 0.1)';
+                badge.style.color = '#10B981';
+                balanceEl.textContent = `$${(demoBalance || 0).toFixed(2)}`;
+                if (totalBalanceEl) totalBalanceEl.textContent = `$${(demoBalance || 0).toFixed(2)}`;
+            } else {
+                demoBtn.style.background = 'transparent';
+                demoBtn.style.color = 'var(--text-tertiary)';
+                realBtn.style.background = 'var(--accent-primary)';
+                realBtn.style.color = 'white';
+                badge.textContent = 'REAL';
+                badge.style.background = 'rgba(255, 59, 48, 0.1)';
+                badge.style.color = '#FF3B30';
+                balanceEl.textContent = `$${(realBalance || 0).toFixed(2)}`;
+                if (totalBalanceEl) totalBalanceEl.textContent = `$${(realBalance || 0).toFixed(2)}`;
+            }
+        }
+
+        async function switchAccount(accountType) {
+            if (accountType === 'real') {
+                // Show modal that real account is not available
+                alert('Real account is not available yet. Coming soon!\n\nUse Demo account to practice trading.');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/account/switch', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ accountType })
+                });
+
+                if (response.ok) {
+                    currentAccount = accountType;
+                    loadAccountData();
+                }
+            } catch (error) {
+                console.error('Failed to switch account:', error);
+            }
+        }
+
+        async function loadTransactions() {
+            const container = document.getElementById('transactionsList');
+
+            try {
+                const response = await fetch('/api/transactions?limit=50', { credentials: 'include' });
+                if (response.ok) {
+                    const transactions = await response.json();
+                    renderTransactions(transactions);
+                }
+            } catch (error) {
+                container.innerHTML = '<div style="padding: 40px; text-align: center; color: var(--text-tertiary);">Failed to load transactions</div>';
+            }
+        }
+
+        function renderTransactions(transactions) {
+            const container = document.getElementById('transactionsList');
+
+            if (transactions.length === 0) {
+                container.innerHTML = `
+                    <div style="padding: 60px 40px; text-align: center;">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" style="margin-bottom: 16px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                        <div style="color: var(--text-secondary); font-size: 14px; margin-bottom: 8px;">No transactions yet</div>
+                        <div style="color: var(--text-tertiary); font-size: 12px;">Claim test funds from your Profile to get started</div>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = transactions.map(tx => {
+                const isIncoming = ['deposit', 'buy', 'faucet', 'receive'].includes(tx.type);
+                const date = new Date(tx.createdAt);
+                const formattedDate = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ' • ' + date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+
+                const typeLabels = {
+                    'faucet': 'Test Funds Claimed',
+                    'deposit': 'Deposit',
+                    'withdraw': 'Withdrawal',
+                    'buy': 'Buy',
+                    'sell': 'Sell',
+                    'receive': 'Received',
+                    'send': 'Sent'
+                };
+
+                const statusColors = {
+                    'completed': '#10B981',
+                    'pending': '#F59E0B',
+                    'processing': '#F59E0B',
+                    'failed': '#EF4444'
+                };
+
+                return `
+                    <div class="history-item">
+                        <div class="tx-icon ${isIncoming ? 'incoming' : 'outgoing'}">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                ${isIncoming
+                                    ? '<path d="M7 13l5 5 5-5M12 18V6"></path>'
+                                    : '<path d="M7 11l5-5 5 5M12 6v12"></path>'}
+                            </svg>
+                        </div>
+                        <div class="tx-details">
+                            <span class="tx-title">${typeLabels[tx.type] || tx.type} ${tx.currency}</span>
+                            <span class="tx-date">${formattedDate}</span>
+                        </div>
+                        <div class="tx-asset">
+                            <div style="font-weight: 700; font-size: 14px; color: ${isIncoming ? '#10B981' : '#EF4444'};">
+                                ${isIncoming ? '+' : '-'}${tx.amount} ${tx.currency}
+                            </div>
+                            <div style="font-size: 11px; color: var(--text-tertiary);">$${(tx.usdValue || 0).toFixed(2)}</div>
+                        </div>
+                        <div class="tx-status" style="color: ${statusColors[tx.status] || '#10B981'};">
+                            ${tx.status.charAt(0).toUpperCase() + tx.status.slice(1)}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Load wallets
+        async function loadWallets() {
+            const container = document.getElementById('walletsList');
+            try {
+                const response = await fetch('/api/wallets', { credentials: 'include' });
+                if (response.ok) {
+                    const wallets = await response.json();
+                    renderWallets(wallets);
+                }
+            } catch (error) {
+                container.innerHTML = '<div style="color: var(--text-tertiary); font-size: 13px; text-align: center; padding: 20px;">Failed to load wallets</div>';
+            }
+        }
+
+        function renderWallets(wallets) {
+            const container = document.getElementById('walletsList');
+
+            if (wallets.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 20px;">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" style="margin-bottom: 8px;"><path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4"></path><path d="M4 6v12c0 1.1.9 2 2 2h14v-4"></path><path d="M18 12a2 2 0 0 0-2 2c0 1.1.9 2 2 2h4v-4h-4z"></path></svg>
+                        <div style="color: var(--text-tertiary); font-size: 12px;">No wallets added</div>
+                        <div style="color: var(--text-tertiary); font-size: 11px; margin-top: 4px;">Click + to add a wallet</div>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = wallets.map(wallet => {
+                const icon = currencyIcons[wallet.currency] || { bg: '#8CA8FF', color: 'white', text: wallet.currency[0] };
+                const shortAddr = wallet.address.slice(0, 6) + '...' + wallet.address.slice(-4);
+                const change = wallet.change24h || 0;
+
+                return `
+                    <div class="asset-row" data-wallet-id="${wallet.id}">
+                        <div style="width: 32px; height: 32px; background: ${icon.bg}; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: ${icon.color}; font-weight: 800; font-size: 12px;">${icon.text}</div>
+                        <div style="flex: 1;">
+                            <div style="font-size: 13px; font-weight: 600;">${wallet.name}</div>
+                            <div style="font-size: 11px; color: var(--text-secondary);">${shortAddr}</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-weight: 600; font-size: 13px;">${wallet.balance.toFixed(6)} ${wallet.currency}</div>
+                            <div style="font-size: 11px; color: ${change >= 0 ? '#10B981' : '#EF4444'};">$${wallet.usdValue.toFixed(2)}</div>
+                        </div>
+                        <button onclick="deleteWallet(${wallet.id})" style="background: none; border: none; cursor: pointer; padding: 8px; margin-left: 8px;" title="Remove wallet">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openAddWalletModal() {
+            document.getElementById('walletName').value = '';
+            document.getElementById('walletAddress').value = '';
+            document.getElementById('walletError').style.display = 'none';
+            document.getElementById('addWalletModal').style.display = 'flex';
+        }
+
+        function closeAddWalletModal() {
+            document.getElementById('addWalletModal').style.display = 'none';
+        }
+
+        async function addWallet() {
+            const name = document.getElementById('walletName').value.trim();
+            const currency = document.getElementById('walletCurrency').value;
+            const address = document.getElementById('walletAddress').value.trim();
+            const errorEl = document.getElementById('walletError');
+
+            if (!name || !address) {
+                errorEl.textContent = 'Please fill in all fields';
+                errorEl.style.display = 'block';
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/wallets', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ name, currency, address })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    closeAddWalletModal();
+                    loadWallets();
+                    loadAllocation();
+                } else {
+                    errorEl.textContent = data.error || 'Failed to add wallet';
+                    errorEl.style.display = 'block';
+                }
+            } catch (error) {
+                errorEl.textContent = 'Network error. Please try again.';
+                errorEl.style.display = 'block';
+            }
+        }
+
+        async function deleteWallet(walletId) {
+            if (!confirm('Are you sure you want to remove this wallet?')) return;
+
+            try {
+                const response = await fetch(`/api/wallets/${walletId}`, {
+                    method: 'DELETE',
+                    credentials: 'include'
+                });
+
+                if (response.ok) {
+                    loadWallets();
+                    loadAllocation();
+                }
+            } catch (error) {
+                alert('Failed to remove wallet');
+            }
+        }
+
+        // Load allocation chart
+        async function loadAllocation() {
+            try {
+                const response = await fetch('/api/portfolio/allocation', { credentials: 'include' });
+                if (response.ok) {
+                    const data = await response.json();
+                    renderAllocationChart(data);
+                }
+            } catch (error) {
+                console.error('Failed to load allocation:', error);
+            }
+        }
+
+        function renderAllocationChart(data) {
+            const svg = document.getElementById('allocationChart');
+            const legend = document.getElementById('allocationLegend');
+            const assetCount = document.getElementById('assetCount');
+
+            // Update asset count
+            assetCount.textContent = data.assetCount + ' Asset' + (data.assetCount !== 1 ? 's' : '');
+
+            if (data.allocations.length === 0) {
+                // Show empty state
+                svg.innerHTML = '<circle cx="21" cy="21" r="15.915" fill="transparent" stroke="var(--surface-secondary)" stroke-width="4"></circle>';
+                legend.innerHTML = '<div style="color: var(--text-tertiary); font-size: 12px; text-align: center;">No assets to display</div>';
+                return;
+            }
+
+            // Build SVG circles
+            const circumference = 2 * Math.PI * 15.915; // ~100
+            let offset = 25; // Start from top
+
+            let circles = '<circle cx="21" cy="21" r="15.915" fill="transparent" stroke="var(--surface-secondary)" stroke-width="4"></circle>';
+
+            data.allocations.forEach((item, index) => {
+                const percentage = parseFloat(item.percentage);
+                const dashArray = (percentage / 100) * 100;
+                const color = item.color || currencyColors[item.currency] || '#8CA8FF';
+
+                circles += `<circle cx="21" cy="21" r="15.915" fill="transparent" stroke="${color}" stroke-width="4" stroke-dasharray="${dashArray} ${100 - dashArray}" stroke-dashoffset="${offset}"></circle>`;
+                offset -= dashArray;
+            });
+
+            svg.innerHTML = circles;
+
+            // Build legend
+            legend.innerHTML = data.allocations.slice(0, 5).map(item => {
+                const color = item.color || currencyColors[item.currency] || '#8CA8FF';
+                return `
+                    <div class="legend-item">
+                        <div class="legend-label"><span class="dot" style="background: ${color};"></span> ${item.currency}</div>
+                        <span style="font-weight: 600;">${item.percentage}%</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Load performance chart
+        async function loadPerformance() {
+            try {
+                const response = await fetch('/api/portfolio/performance', { credentials: 'include' });
+                if (response.ok) {
+                    const data = await response.json();
+                    renderPerformanceChart(data);
+                }
+            } catch (error) {
+                console.error('Failed to load performance:', error);
+            }
+        }
+
+        function renderPerformanceChart(data) {
+            const barsContainer = document.getElementById('performanceBars');
+            const labelsContainer = document.getElementById('performanceLabels');
+
+            if (!data.performance || data.performance.length === 0) {
+                return;
+            }
+
+            // Find max value for scaling
+            const maxValue = Math.max(...data.performance.map(p => p.totalValue), 1);
+
+            // Build bars
+            const bars = data.performance.map((item, index) => {
+                const height = Math.max(10, (item.totalValue / maxValue) * 100);
+                const isCurrentMonth = index === data.performance.length - 1;
+                const bgColor = isCurrentMonth ? 'var(--accent-primary)' : 'rgba(255,255,255,0.05)';
+
+                return `<div style="flex: 1; background: ${bgColor}; height: ${height}%; border-radius: 4px; transition: height 0.5s ease;" title="$${item.totalValue.toFixed(2)}"></div>`;
+            }).join('');
+
+            // Build labels
+            const labels = data.performance.map(item => `<span>${item.monthName}</span>`).join('');
+
+            barsContainer.innerHTML = bars;
+            labelsContainer.innerHTML = labels;
+        }
+
+        // Close modal on background click
+        document.getElementById('addWalletModal').addEventListener('click', (e) => {
+            if (e.target.id === 'addWalletModal') {
+                closeAddWalletModal();
+            }
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadAccountData();
+            loadWallets();
+            loadAllocation();
+            loadPerformance();
+        });
+    </script>
+</body></html>

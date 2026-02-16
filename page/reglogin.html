@@ -1,0 +1,749 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Yamato - Sign In / Sign Up</title>
+    <link rel="icon" type="image/svg+xml" href="/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            --bg-app: #080808;
+            --surface: #141414; 
+            --surface-secondary: #1C1C1C; 
+            --accent-primary: #FF3B30; 
+            --accent-white: #FFFFFF; 
+            --text-primary: #FFFFFF;
+            --text-secondary: #A1A1A1;
+            --text-tertiary: #636363;
+            --radius-xl: 32px; 
+            --radius-lg: 24px; 
+            --radius-md: 16px; 
+            --radius-full: 9999px; 
+            --gap-md: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-app);
+            color: var(--text-primary);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .auth-wrapper {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            width: 1100px;
+            height: 720px;
+            background: var(--surface);
+            border-radius: var(--radius-xl);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+        }
+
+        .promo-side {
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: radial-gradient(circle at top left, #1c1c1c 0%, #080808 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-side::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            background: var(--accent-primary);
+            filter: blur(140px);
+            opacity: 0.15;
+        }
+
+        .brand-pill {
+            background: rgba(255,255,255,0.03);
+            padding: 12px 24px;
+            border-radius: var(--radius-full);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            width: fit-content;
+        }
+
+        .promo-content h1 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        .promo-content p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 400px;
+            line-height: 1.6;
+        }
+
+        .benefit-list {
+            margin-top: 48px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .benefit-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-primary);
+        }
+
+        .form-side {
+            padding: 60px;
+            background: #0c0c0c;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-left: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .tab-switcher {
+            background: var(--surface-secondary);
+            padding: 6px;
+            border-radius: var(--radius-md);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            margin-bottom: 40px;
+        }
+
+        .tab-btn {
+            padding: 12px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            color: var(--text-secondary);
+        }
+
+        .tab-btn.active {
+            background: var(--surface);
+            color: var(--text-primary);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            background: var(--surface-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-md);
+            padding: 14px 20px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 15px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .form-input:focus {
+            border-color: rgba(255, 59, 48, 0.4);
+            background: #222;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: var(--radius-md);
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: 0.2s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(255, 59, 48, 0.2);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 32px 0;
+            color: var(--text-tertiary);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .oauth-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .oauth-btn {
+            background: var(--surface-secondary);
+            border: 1px solid rgba(255,255,255,0.03);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .oauth-btn:hover {
+            background: #252525;
+        }
+
+        svg { stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.1) !important;
+            transform: translateX(-2px);
+        }
+
+        #togglePassword:hover {
+            color: var(--text-primary) !important;
+        }
+
+        #passkeyLoginBtn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+        }
+
+        #passkeyLoginBtn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body vid="9">
+
+    <div class="auth-wrapper" vid="10" id="authWrapper" style="opacity: 0; transition: opacity 0.3s;">
+        
+        <div class="promo-side" vid="11">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <a href="/" class="back-btn" style="width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s; text-decoration: none;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                </a>
+                <div class="brand-pill" vid="12">
+                    <img src="/logo.svg" style="width: 24px; height: 24px; border-radius: 50%;" alt="Yamato" vid="13">
+                    YAMATO
+                </div>
+            </div>
+
+            <div class="promo-content" vid="14">
+                <h1 vid="15">Smart Crypto<br vid="16">Trading Platform</h1>
+                <p vid="17">Connect your Binance account and automate your trading with powerful bots. Real-time prices, portfolio tracking, and demo mode included.</p>
+
+                <div class="benefit-list" vid="18">
+                    <div class="benefit-item" vid="19">
+                        <div class="benefit-icon" vid="20">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" vid="21"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" vid="22"></polyline></svg>
+                        </div>
+                        Live Binance Prices & Trading
+                    </div>
+                    <div class="benefit-item" vid="23">
+                        <div class="benefit-icon" vid="24">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" vid="25"><rect x="3" y="3" width="18" height="18" rx="2" ry="2" vid="26"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                        </div>
+                        Automated Trading Bots
+                    </div>
+                    <div class="benefit-item" vid="28">
+                        <div class="benefit-icon" vid="29">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" vid="30"><path d="M21.21 15.89A10 10 0 1 1 8 2.83" vid="31"></path><path d="M22 12A10 10 0 0 0 12 2v10z" vid="32"></path></svg>
+                        </div>
+                        Portfolio Tracking & Analytics
+                    </div>
+                </div>
+            </div>
+
+            <div style="font-size: 12px; color: var(--text-tertiary); font-weight: 500;" vid="33">
+                © 2026 Yamato.
+            </div>
+        </div>
+
+        
+        <div class="form-side" vid="34">
+            <div class="tab-switcher" vid="35">
+                <div class="tab-btn active" id="tabLogin" vid="36">Sign In</div>
+                <div class="tab-btn" id="tabRegister" vid="37">Sign Up</div>
+            </div>
+
+            <form class="form-container" id="authForm" vid="38">
+                <div class="form-group" vid="39">
+                    <label class="form-label" vid="40">Email Address</label>
+                    <input type="email" class="form-input" placeholder="name@email.com" id="email" required vid="41">
+                </div>
+                <div class="form-group" vid="42">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;" vid="43">
+                        <label class="form-label" style="margin-bottom: 0;" vid="44">Password</label>
+                        <a href="#" style="color: var(--accent-primary); font-size: 12px; font-weight: 600; text-decoration: none;" onclick="showDevModal(); return false;" vid="45">Forgot?</a>
+                    </div>
+                    <div style="position: relative;">
+                        <input type="password" class="form-input" placeholder="••••••••••••" id="password" required vid="46" style="padding-right: 50px;">
+                        <button type="button" id="togglePassword" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; padding: 8px; color: var(--text-tertiary); transition: 0.2s;">
+                            <svg id="eyeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2FA Code field (shown when required) -->
+                <div class="form-group" id="totpGroup" style="display: none;">
+                    <label class="form-label">Two-Factor Authentication Code</label>
+                    <input type="text" class="form-input" placeholder="Enter 6-digit code" id="totpCode" maxlength="8" style="text-align: center; letter-spacing: 4px; font-size: 18px; font-weight: 700;">
+                    <div style="font-size: 11px; color: var(--text-tertiary); margin-top: 8px; text-align: center;">
+                        Enter the code from Google Authenticator or a backup code
+                    </div>
+                </div>
+
+                <!-- Hidden fields for registration -->
+                <div class="form-group" id="fullNameGroup" style="display: none;">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" placeholder="John Doe" id="fullName">
+                </div>
+                <div class="form-group" id="phoneGroup" style="display: none;">
+                    <label class="form-label">Phone (Optional)</label>
+                    <input type="tel" class="form-input" placeholder="+380 XX XXX XX XX" id="phone">
+                </div>
+
+                <button type="submit" class="btn-submit" id="authSubmit" vid="47">Sign In</button>
+
+                <div id="authError" style="color: #EF4444; text-align: center; margin-top: 12px; font-size: 14px; display: none;"></div>
+
+                <div class="divider" id="loginDivider" vid="48">or continue with</div>
+
+                <!-- Passkey Login Button -->
+                <button type="button" id="passkeyLoginBtn" onclick="loginWithPasskey()" style="width: 100%; padding: 14px; background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%); color: white; border: none; border-radius: var(--radius-md); font-weight: 600; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 16px; transition: 0.2s;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+                    </svg>
+                    Sign in with Passkey
+                </button>
+
+                <div class="oauth-grid" id="oauthGrid" vid="49">
+                    <div class="oauth-btn" onclick="showDevModal()" vid="50">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" vid="51"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.908 3.152-1.928 4.176-1.224 1.224-3.136 2.52-6.52 2.52-5.416 0-9.696-4.384-9.696-9.8s4.28-9.8 9.696-9.8c2.936 0 5.144 1.152 6.704 2.624l2.32-2.32c-1.968-1.88-4.512-3.328-9.024-3.328-7.96 0-14.48 6.52-14.48 14.48s6.52 14.48 14.48 14.48c4.224 0 7.408-1.392 9.824-3.92 2.496-2.496 3.272-5.992 3.272-8.736 0-.824-.064-1.608-.192-2.32h-12.912z" vid="52"></path></svg>
+                        Google
+                    </div>
+                    <div class="oauth-btn" onclick="showDevModal()" vid="53">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" vid="54"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.341-3.369-1.341-.454-1.152-1.11-1.459-1.11-1.459-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12c0-5.523-4.477-10-10-10z" vid="55"></path></svg>
+                        GitHub
+                    </div>
+                </div>
+
+                <div style="margin-top: 32px; text-align: center; font-size: 13px; color: var(--text-tertiary);" vid="56">
+                    By continuing, you agree to our <a href="#" style="color: var(--text-secondary); text-decoration: none;" onclick="showDevModal(); return false;" vid="57">Terms of Service</a> and <a href="#" style="color: var(--text-secondary); text-decoration: none;" onclick="showDevModal(); return false;" vid="58">Privacy Policy</a>.
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script>
+        // Auth page specific logic
+        let isLoginMode = true;
+
+        // Check if user is already logged in
+        async function checkAuth() {
+            try {
+                const response = await fetch('/api/auth/me', {
+                    credentials: 'include'
+                });
+                if (response.ok) {
+                    // User is already logged in, redirect to dashboard
+                    window.location.href = '/dashboard';
+                    return true;
+                }
+            } catch (error) {
+                // Not logged in, continue to show login form
+            }
+            // Show the auth form
+            const wrapper = document.getElementById('authWrapper');
+            if (wrapper) {
+                wrapper.style.opacity = '1';
+            }
+            return false;
+        }
+
+        // Check auth immediately
+        checkAuth();
+
+        // ==================== PASSKEY LOGIN ====================
+
+        async function loginWithPasskey() {
+            const btn = document.getElementById('passkeyLoginBtn');
+            const authError = document.getElementById('authError');
+            const email = document.getElementById('email').value.trim();
+
+            // Check if WebAuthn is supported
+            if (!window.PublicKeyCredential) {
+                authError.textContent = 'Passkeys are not supported in this browser';
+                authError.style.display = 'block';
+                return;
+            }
+
+            btn.innerHTML = `
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="animation: spin 1s linear infinite;">
+                    <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+                </svg>
+                Authenticating...
+            `;
+            btn.disabled = true;
+            authError.style.display = 'none';
+
+            try {
+                // Get authentication options from server
+                const optionsResponse = await fetch('/api/passkeys/auth-options', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ email: email || null })
+                });
+
+                if (!optionsResponse.ok) {
+                    throw new Error('Failed to get authentication options');
+                }
+
+                const options = await optionsResponse.json();
+
+                // Convert base64 to ArrayBuffer
+                options.challenge = base64ToArrayBuffer(options.challenge);
+
+                if (options.allowCredentials) {
+                    options.allowCredentials = options.allowCredentials.map(cred => ({
+                        ...cred,
+                        id: base64ToArrayBuffer(cred.id)
+                    }));
+                }
+
+                // Trigger passkey authentication
+                const credential = await navigator.credentials.get({
+                    publicKey: options
+                });
+
+                // Send credential to server for verification
+                const verifyResponse = await fetch('/api/passkeys/auth-verify', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({
+                        id: credential.id,
+                        rawId: arrayBufferToBase64(credential.rawId),
+                        response: {
+                            clientDataJSON: arrayBufferToBase64(credential.response.clientDataJSON),
+                            authenticatorData: arrayBufferToBase64(credential.response.authenticatorData),
+                            signature: arrayBufferToBase64(credential.response.signature),
+                            userHandle: credential.response.userHandle ? arrayBufferToBase64(credential.response.userHandle) : null
+                        },
+                        type: credential.type
+                    })
+                });
+
+                const result = await verifyResponse.json();
+
+                if (!verifyResponse.ok) {
+                    throw new Error(result.error || 'Authentication failed');
+                }
+
+                // Success! Redirect to dashboard
+                btn.innerHTML = `
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    Success!
+                `;
+                btn.style.background = '#10B981';
+
+                setTimeout(() => {
+                    window.location.href = '/dashboard';
+                }, 500);
+
+            } catch (error) {
+                console.error('Passkey login error:', error);
+
+                if (error.name === 'NotAllowedError') {
+                    authError.textContent = 'Authentication was cancelled or timed out';
+                } else if (error.message.includes('not found')) {
+                    authError.textContent = 'No passkey found. Please sign in with email and password first, then add a passkey in your profile.';
+                } else {
+                    authError.textContent = error.message || 'Failed to authenticate with passkey';
+                }
+                authError.style.display = 'block';
+
+                btn.innerHTML = `
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+                    </svg>
+                    Sign in with Passkey
+                `;
+                btn.disabled = false;
+                btn.style.background = 'linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%)';
+            }
+        }
+
+        // Helper functions for base64/ArrayBuffer conversion
+        function base64ToArrayBuffer(base64) {
+            const binaryString = atob(base64.replace(/-/g, '+').replace(/_/g, '/'));
+            const bytes = new Uint8Array(binaryString.length);
+            for (let i = 0; i < binaryString.length; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        function arrayBufferToBase64(buffer) {
+            const bytes = new Uint8Array(buffer);
+            let binary = '';
+            for (let i = 0; i < bytes.byteLength; i++) {
+                binary += String.fromCharCode(bytes[i]);
+            }
+            return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
+        }
+
+        // Add spin animation for loading
+        const styleSheet = document.createElement('style');
+        styleSheet.textContent = '@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }';
+        document.head.appendChild(styleSheet);
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabLogin = document.getElementById('tabLogin');
+            const tabRegister = document.getElementById('tabRegister');
+            const authForm = document.getElementById('authForm');
+            const authSubmit = document.getElementById('authSubmit');
+            const fullNameGroup = document.getElementById('fullNameGroup');
+            const phoneGroup = document.getElementById('phoneGroup');
+            const authError = document.getElementById('authError');
+
+            // Password visibility toggle
+            const togglePassword = document.getElementById('togglePassword');
+            const passwordInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('eyeIcon');
+
+            togglePassword.addEventListener('click', function() {
+                const isPassword = passwordInput.type === 'password';
+                passwordInput.type = isPassword ? 'text' : 'password';
+
+                // Change icon
+                if (isPassword) {
+                    eyeIcon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>';
+                    togglePassword.style.color = 'var(--accent-primary)';
+                } else {
+                    eyeIcon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+                    togglePassword.style.color = 'var(--text-tertiary)';
+                }
+            });
+
+            // Track if 2FA is required
+            let requires2FA = false;
+
+            // Tab switching
+            tabLogin.addEventListener('click', function() {
+                isLoginMode = true;
+                requires2FA = false;
+                tabLogin.classList.add('active');
+                tabRegister.classList.remove('active');
+                fullNameGroup.style.display = 'none';
+                phoneGroup.style.display = 'none';
+                document.getElementById('totpGroup').style.display = 'none';
+                document.getElementById('totpCode').value = '';
+                // Show login-specific elements
+                document.getElementById('passkeyLoginBtn').style.display = 'flex';
+                document.getElementById('loginDivider').style.display = 'block';
+                document.getElementById('oauthGrid').style.display = 'grid';
+                authSubmit.textContent = 'Sign In';
+                authError.style.display = 'none';
+            });
+
+            tabRegister.addEventListener('click', function() {
+                isLoginMode = false;
+                requires2FA = false;
+                tabRegister.classList.add('active');
+                tabLogin.classList.remove('active');
+                fullNameGroup.style.display = 'block';
+                phoneGroup.style.display = 'block';
+                document.getElementById('totpGroup').style.display = 'none';
+                document.getElementById('fullName').required = true;
+                // Hide login-specific elements
+                document.getElementById('passkeyLoginBtn').style.display = 'none';
+                document.getElementById('loginDivider').style.display = 'none';
+                document.getElementById('oauthGrid').style.display = 'none';
+                authSubmit.textContent = 'Sign Up';
+                authError.style.display = 'none';
+            });
+
+            // Form submission
+            authForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+
+                const email = document.getElementById('email').value.trim();
+                const password = document.getElementById('password').value;
+                const totpCode = document.getElementById('totpCode')?.value.trim();
+
+                if (!email || !password) {
+                    showError('Please fill in all fields');
+                    return;
+                }
+
+                if (password.length < 6) {
+                    showError('Password must be at least 6 characters');
+                    return;
+                }
+
+                // If 2FA is required but no code entered
+                if (requires2FA && !totpCode) {
+                    showError('Please enter your 2FA code');
+                    return;
+                }
+
+                authSubmit.disabled = true;
+                authSubmit.textContent = 'Please wait...';
+                authError.style.display = 'none';
+
+                try {
+                    if (isLoginMode) {
+                        // Login
+                        const loginData = { email, password };
+                        if (totpCode) {
+                            loginData.totpToken = totpCode;
+                        }
+
+                        const response = await fetch('/api/auth/login', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            credentials: 'include',
+                            body: JSON.stringify(loginData)
+                        });
+
+                        const data = await response.json();
+
+                        // Check if 2FA is required
+                        if (data.requires2FA) {
+                            requires2FA = true;
+                            document.getElementById('totpGroup').style.display = 'block';
+                            document.getElementById('totpCode').focus();
+                            authSubmit.disabled = false;
+                            authSubmit.textContent = 'Sign In with 2FA';
+                            showError('');
+                            // Show info message
+                            const infoEl = document.getElementById('authError');
+                            infoEl.style.color = '#10B981';
+                            infoEl.textContent = 'Enter the code from Google Authenticator';
+                            infoEl.style.display = 'block';
+                            return;
+                        }
+
+                        if (!response.ok) {
+                            // Check if user is banned
+                            if (data.banned) {
+                                throw new Error('Your account has been blocked. Reason: ' + (data.reason || 'Not specified'));
+                            }
+                            throw new Error(data.error || 'Login error');
+                        }
+
+                        // Success - redirect to dashboard
+                        window.location.href = '/dashboard';
+                    } else {
+                        // Register
+                        const fullName = document.getElementById('fullName').value.trim();
+                        const phone = document.getElementById('phone').value.trim();
+
+                        if (!fullName) {
+                            throw new Error('Please enter your name');
+                        }
+
+                        const response = await fetch('/api/auth/register', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            credentials: 'include',
+                            body: JSON.stringify({ email, password, fullName, phone })
+                        });
+
+                        const data = await response.json();
+
+                        if (!response.ok) {
+                            throw new Error(data.error || 'Registration error');
+                        }
+
+                        // Success - redirect to dashboard
+                        window.location.href = '/dashboard';
+                    }
+                } catch (error) {
+                    showError(error.message || 'Something went wrong. Please try again.');
+                    authSubmit.disabled = false;
+                    authSubmit.textContent = isLoginMode ? 'Sign In' : 'Sign Up';
+                }
+            });
+
+            function showError(message) {
+                authError.textContent = message;
+                authError.style.display = 'block';
+            }
+        });
+    </script>
+</body></html>

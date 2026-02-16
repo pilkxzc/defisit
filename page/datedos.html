@@ -1,0 +1,886 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Yamato Trading Platform - Dark Mode</title>
+    <link rel="icon" type="image/svg+xml" href="/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            
+            --bg-app: #080808;
+            --surface: #141414; 
+            --surface-secondary: #1C1C1C; 
+            
+            
+            --accent-primary: #FF3B30; 
+            --accent-blue: #8CA8FF; 
+            --accent-white: #FFFFFF; 
+            
+            --text-primary: #FFFFFF;
+            --text-secondary: #A1A1A1;
+            --text-tertiary: #636363;
+            
+            --radius-xl: 32px; 
+            --radius-lg: 24px; 
+            --radius-md: 16px; 
+            --radius-full: 9999px; 
+            
+            --gap-md: 20px;
+            --gap-sm: 12px;
+            
+            --shadow-soft: 0 12px 32px rgba(0,0,0,0.4);
+            --shadow-card: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-app);
+            color: var(--text-primary);
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+            padding: var(--gap-md);
+        }
+
+        .app-container {
+            display: grid;
+            grid-template-columns: 80px 340px 1fr 320px;
+            grid-template-rows: 80px 1fr;
+            gap: var(--gap-md);
+            width: 100%;
+            height: 100%;
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius-xl);
+            padding: 24px;
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .scroll-y {
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+        .scroll-y::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-sidebar {
+            grid-row: 1 / -1;
+            grid-column: 1;
+            background: var(--surface);
+            border-radius: var(--radius-full);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 0;
+            gap: 24px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-item {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-tertiary);
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-item.active {
+            background: var(--accent-primary); 
+            color: var(--accent-white);
+        }
+
+        .nav-item:hover:not(.active) {
+            background: var(--surface-secondary);
+            color: var(--text-primary);
+        }
+
+        .header-bar {
+            grid-column: 2 / -1;
+            grid-row: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-pill {
+            background: var(--surface);
+            padding: 12px 24px;
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 18px;
+            box-shadow: var(--shadow-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .user-pill {
+            background: var(--accent-primary); 
+            padding: 8px 8px 8px 24px;
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: var(--shadow-soft);
+            color: white;
+            font-weight: 600;
+        }
+
+        .user-avatar {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #1C1C1C 0%, #2a2a2a 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--text-primary);
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .market-panel {
+            grid-column: 2;
+            grid-row: 2;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .panel-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .icon-btn-sm {
+            width: 32px;
+            height: 32px;
+            background: var(--accent-primary); 
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .market-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .market-item {
+            background: var(--surface-secondary);
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .market-item:hover {
+            background: #252525;
+        }
+        
+        .market-item.active {
+            border-color: var(--accent-primary);
+            background: rgba(255, 59, 48, 0.05);
+        }
+
+        .coin-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .coin-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--surface);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+
+        .coin-name {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .coin-ticker {
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .coin-sub {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .coin-price {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .price-val {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .price-change {
+            font-size: 11px;
+            color: #10B981; 
+        }
+        .price-change.neg { color: #EF4444; }
+
+        .chart-panel {
+            grid-column: 3;
+            grid-row: 2;
+            position: relative;
+        }
+
+        .chart-panel.fullscreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1000;
+            border-radius: 0;
+            grid-column: auto;
+            grid-row: auto;
+            margin: 0;
+        }
+
+        .chart-header {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+            align-items: center;
+        }
+
+        .pair-pill {
+            background: var(--surface-secondary);
+            padding: 8px 16px;
+            border-radius: var(--radius-full);
+            font-weight: 700;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-primary);
+        }
+
+        .chart-stat {
+            display: flex;
+            flex-direction: column;
+        }
+        .stat-label { font-size: 10px; color: var(--text-secondary); }
+        .stat-val { font-size: 14px; font-weight: 600; }
+
+        .chart-actions {
+            margin-left: auto;
+            display: flex;
+            gap: 8px;
+        }
+
+        .chart-btn {
+            width: 36px;
+            height: 36px;
+            background: var(--surface-secondary);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: 0.2s;
+        }
+
+        .chart-btn:hover {
+            background: var(--accent-primary);
+            color: white;
+        }
+
+        .chart-container {
+            flex: 1;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            min-height: 400px;
+        }
+
+        .chart-panel.fullscreen .chart-container {
+            min-height: calc(100vh - 100px);
+        }
+
+        .trade-panel {
+            grid-column: 4;
+            grid-row: 2;
+            background: transparent; 
+            padding: 0;
+            gap: var(--gap-md);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .order-card {
+            background: var(--surface);
+            border-radius: var(--radius-xl);
+            padding: 24px;
+            flex: 0 0 auto;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .wallet-card {
+            background: var(--surface-secondary);
+            border-radius: var(--radius-xl);
+            padding: 24px;
+            color: var(--text-primary);
+            flex: 0 0 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 160px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--accent-primary); 
+        }
+
+        .toggle-switch {
+            background: var(--surface-secondary);
+            border-radius: var(--radius-full);
+            padding: 4px;
+            display: flex;
+            margin-bottom: 20px;
+        }
+
+        .toggle-option {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            border-radius: var(--radius-full);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            color: var(--text-secondary);
+        }
+
+        .toggle-option.active {
+            background: var(--accent-primary);
+            color: white;
+        }
+
+        .input-group {
+            margin-bottom: 12px;
+        }
+
+        .input-label {
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+            color: var(--text-secondary);
+        }
+
+        .input-pill {
+            background: var(--surface-secondary);
+            border-radius: var(--radius-full);
+            height: 48px;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            justify-content: space-between;
+        }
+
+        .input-pill input {
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 15px;
+            width: 60%;
+            outline: none;
+            color: white;
+        }
+
+        .suffix {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: var(--accent-primary);
+            color: white;
+            width: 100%;
+            height: 52px;
+            border-radius: var(--radius-full);
+            border: none;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 16px;
+            margin-top: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.1);
+        }
+
+        .order-book-list {
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .ob-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            padding: 6px 12px;
+            border-radius: 8px; 
+        }
+        
+        .ob-row.sell { background: rgba(239, 68, 68, 0.1); color: #EF4444; }
+        .ob-row.buy { background: rgba(16, 185, 129, 0.1); color: #10B981; }
+        
+        .ob-price { font-weight: 600; }
+        .ob-amount { color: var(--text-primary); opacity: 0.6; }
+
+        svg {
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+    </style>
+    <link rel="stylesheet" href="/css/nav-fix.css">
+</head>
+<body vid="9">
+
+    <div class="app-container" vid="10">
+        
+        <nav class="nav-sidebar" vid="11">
+            <a href="/dashboard" class="nav-item active" vid="12">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" vid="13"><rect x="3" y="3" width="7" height="7" vid="14"></rect><rect x="14" y="3" width="7" height="7" vid="15"></rect><rect x="14" y="14" width="7" height="7" vid="16"></rect><rect x="3" y="14" width="7" height="7" vid="17"></rect></svg>
+            </a>
+            <a href="/portfolio" class="nav-item" vid="18">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" vid="19"><path d="M21.21 15.89A10 10 0 1 1 8 2.83" vid="20"></path><path d="M22 12A10 10 0 0 0 12 2v10z" vid="21"></path></svg>
+            </a>
+            <a href="/bots" class="nav-item" vid="22">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" vid="23"><path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4" vid="24"></path><path d="M4 6v12c0 1.1.9 2 2 2h14v-4" vid="25"></path><path d="M18 12a2 2 0 0 0-2 2c0 1.1.9 2 2 2h4v-4h-4z" vid="26"></path></svg>
+            </a>
+            <a href="/news" class="nav-item" title="News">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path><path d="M18 14h-8"></path><path d="M15 18h-5"></path><path d="M10 6h8v4h-8V6Z"></path></svg>
+            </a>
+            <a href="/subscriptions" class="nav-item" title="Subscriptions">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </a>
+            <a href="/admin" class="nav-item admin-nav-item" id="adminNavLink" style="display: none;" title="Admin Panel">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </a>
+            <a href="/profile" class="nav-item" style="margin-top: auto" vid="27">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" vid="28"><circle cx="12" cy="12" r="3" vid="29"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" vid="30"></path></svg>
+            </a>
+        </nav>
+
+        <header class="header-bar" vid="31">
+            <div class="brand-pill" vid="32">
+                <img src="/logo.svg" style="width: 24px; height: 24px; border-radius: 50%;" alt="Yamato" vid="33">
+                YAMATO
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <!-- Account Switcher -->
+                <div class="account-switcher" style="display: flex; background: var(--surface); border-radius: var(--radius-full); padding: 4px; border: 1px solid rgba(255,255,255,0.05);">
+                    <button id="demoAccountBtn" onclick="switchAccount('demo')" style="padding: 8px 20px; border-radius: var(--radius-full); border: none; font-weight: 600; font-size: 13px; cursor: pointer; transition: 0.2s; background: #10B981; color: white;">
+                        Demo
+                    </button>
+                    <button id="realAccountBtn" onclick="switchAccount('real')" style="padding: 8px 20px; border-radius: var(--radius-full); border: none; font-weight: 600; font-size: 13px; cursor: pointer; transition: 0.2s; background: transparent; color: var(--text-tertiary);" title="Coming Soon">
+                        Real
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="margin-left: 4px; vertical-align: middle;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    </button>
+                </div>
+
+                <div class="user-pill" vid="34">
+                    <span id="headerBalance" vid="35">$0.00</span>
+                    <div class="user-avatar" id="userAvatar" vid="36">U</div>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="margin-left: -8px" vid="38"><circle cx="12" cy="12" r="1" vid="39"></circle><circle cx="12" cy="5" r="1" vid="40"></circle><circle cx="12" cy="19" r="1" vid="41"></circle></svg>
+                </div>
+            </div>
+        </header>
+
+        <section class="card market-panel scroll-y" vid="42">
+            <div class="panel-header" vid="43">
+                <span class="panel-title" vid="44">Markets</span>
+                <div class="icon-btn-sm" vid="45">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" vid="46"><line x1="12" y1="5" x2="12" y2="19" vid="47"></line><line x1="5" y1="12" x2="19" y2="12" vid="48"></line></svg>
+                </div>
+            </div>
+
+            <div class="market-list" vid="49">
+                <div class="market-item active" vid="50">
+                    <div class="coin-info" vid="51">
+                        <div class="coin-icon" vid="52">₿</div>
+                        <div class="coin-name" vid="53">
+                            <span class="coin-ticker" vid="54">BTC</span>
+                            <span class="coin-sub" vid="55">Bitcoin</span>
+                        </div>
+                    </div>
+                    <div class="coin-price" vid="56">
+                        <span class="price-val" vid="57">$0.00</span>
+                        <span class="price-change" vid="58">0.00%</span>
+                    </div>
+                </div>
+
+                <div class="market-item" vid="59">
+                    <div class="coin-info" vid="60">
+                        <div class="coin-icon" vid="61">Ξ</div>
+                        <div class="coin-name" vid="62">
+                            <span class="coin-ticker" vid="63">ETH</span>
+                            <span class="coin-sub" vid="64">Ethereum</span>
+                        </div>
+                    </div>
+                    <div class="coin-price" vid="65">
+                        <span class="price-val" vid="66">$0.00</span>
+                        <span class="price-change neg" vid="67">0.00%</span>
+                    </div>
+                </div>
+
+                <div class="market-item" vid="68">
+                    <div class="coin-info" vid="69">
+                        <div class="coin-icon" vid="70">◎</div>
+                        <div class="coin-name" vid="71">
+                            <span class="coin-ticker" vid="72">SOL</span>
+                            <span class="coin-sub" vid="73">Solana</span>
+                        </div>
+                    </div>
+                    <div class="coin-price" vid="74">
+                        <span class="price-val" vid="75">$0.00</span>
+                        <span class="price-change" vid="76">0.00%</span>
+                    </div>
+                </div>
+
+                <div class="market-item" vid="77">
+                    <div class="coin-info" vid="78">
+                        <div class="coin-icon" vid="79">Ð</div>
+                        <div class="coin-name" vid="80">
+                            <span class="coin-ticker" vid="81">DOGE</span>
+                            <span class="coin-sub" vid="82">Dogecoin</span>
+                        </div>
+                    </div>
+                    <div class="coin-price" vid="83">
+                        <span class="price-val" vid="84">$0.00</span>
+                        <span class="price-change" vid="85">0.00%</span>
+                    </div>
+                </div>
+                
+                 <div class="market-item" vid="86">
+                    <div class="coin-info" vid="87">
+                        <div class="coin-icon" vid="88">A</div>
+                        <div class="coin-name" vid="89">
+                            <span class="coin-ticker" vid="90">ADA</span>
+                            <span class="coin-sub" vid="91">Cardano</span>
+                        </div>
+                    </div>
+                    <div class="coin-price" vid="92">
+                        <span class="price-val" vid="93">$0.00</span>
+                        <span class="price-change neg" vid="94">0.00%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card chart-panel" id="chartPanel" vid="95">
+            <div class="chart-header" vid="96">
+                <div class="pair-pill" id="symbolSelector" style="cursor: pointer;" vid="97">
+                    <span id="currentSymbol" vid="98">BTC/USDT</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" vid="99"><polyline points="6 9 12 15 18 9" vid="100"></polyline></svg>
+                </div>
+                <div class="chart-stat" vid="101">
+                    <span class="stat-label" vid="102">24h High</span>
+                    <span class="stat-val" id="stat24hHigh" vid="103">$0.00</span>
+                </div>
+                <div class="chart-stat" vid="104">
+                    <span class="stat-label" vid="105">24h Vol</span>
+                    <span class="stat-val" id="stat24hVol" vid="106">$0.00</span>
+                </div>
+                <div class="chart-actions">
+                    <button class="chart-btn" id="btnFullscreen" title="Fullscreen">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+                    </button>
+                    <button class="chart-btn" id="btnCloseFullscreen" style="display: none;" title="Exit Fullscreen">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 14h6v6m10-10h-6V4m0 6l7-7M3 21l7-7"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="chart-container" id="tradingview_chart">
+                <!-- TradingView Widget BEGIN -->
+                <div id="tradingview_widget" style="height: 100%; width: 100%;"></div>
+                <!-- TradingView Widget END -->
+            </div>
+        </section>
+
+        <div class="trade-panel" vid="114">
+            <div class="wallet-card" vid="115">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 1;" vid="116">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color: var(--accent-primary)" vid="117"><circle cx="12" cy="12" r="5" vid="118"></circle><line x1="12" y1="1" x2="12" y2="3" vid="119"></line><line x1="12" y1="21" x2="12" y2="23" vid="120"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" vid="121"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" vid="122"></line><line x1="1" y1="12" x2="3" y2="12" vid="123"></line><line x1="21" y1="12" x2="23" y2="12" vid="124"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" vid="125"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" vid="126"></line></svg>
+                    <div style="width: 8px; height: 8px; background: var(--accent-primary); border-radius: 50%;" vid="127"></div>
+                </div>
+                <div style="position: relative; z-index: 1;" vid="128">
+                    <div style="color: var(--text-secondary); font-size: 12px; margin-bottom: 4px;" vid="129">Available Balance</div>
+                    <div style="font-size: 24px; font-weight: 700; color: white" vid="130">$0.00</div>
+                </div>
+            </div>
+
+            <div class="order-card" vid="131">
+                <div class="toggle-switch" vid="132">
+                    <div class="toggle-option active" vid="133">Buy</div>
+                    <div class="toggle-option" vid="134">Sell</div>
+                </div>
+
+                <div class="input-group" vid="135">
+                    <label class="input-label" vid="136">Price</label>
+                    <div class="input-pill" vid="137">
+                        <input type="text" value="0.00" vid="138">
+                        <span class="suffix" vid="139">USD</span>
+                    </div>
+                </div>
+
+                <div class="input-group" vid="140">
+                    <label class="input-label" vid="141">Amount</label>
+                    <div class="input-pill" vid="142">
+                        <input type="text" value="0.00" vid="143">
+                        <span class="suffix" vid="144">BTC</span>
+                    </div>
+                </div>
+
+                <button class="btn-primary" vid="145">
+                    Buy BTC
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" vid="146"><line x1="5" y1="12" x2="19" y2="12" vid="147"></line><polyline points="12 5 19 12 12 19" vid="148"></polyline></svg>
+                </button>
+            </div>
+            
+            <div class="card" style="padding: 16px; flex: 1;" vid="149">
+                 <span class="input-label" style="margin-bottom: 12px" vid="150">Order Book</span>
+                 <div class="order-book-list scroll-y" vid="151">
+                     <div class="ob-row sell" vid="152">
+                         <span class="ob-price" vid="153">0.00</span>
+                         <span class="ob-amount" vid="154">0.00</span>
+                     </div>
+                     <div class="ob-row sell" vid="155">
+                         <span class="ob-price" vid="156">0.00</span>
+                         <span class="ob-amount" vid="157">0.00</span>
+                     </div>
+                     <div class="ob-row sell" vid="158">
+                         <span class="ob-price" vid="159">0.00</span>
+                         <span class="ob-amount" vid="160">0.00</span>
+                     </div>
+                     <div style="height: 1px; background: rgba(255,255,255,0.05); margin: 4px 0;" vid="161"></div>
+                     <div class="ob-row buy" vid="162">
+                         <span class="ob-price" vid="163">0.00</span>
+                         <span class="ob-amount" vid="164">0.00</span>
+                     </div>
+                     <div class="ob-row buy" vid="165">
+                         <span class="ob-price" vid="166">0.00</span>
+                         <span class="ob-amount" vid="167">0.00</span>
+                     </div>
+                     <div class="ob-row buy" vid="168">
+                         <span class="ob-price" vid="169">0.00</span>
+                         <span class="ob-amount" vid="170">0.00</span>
+                     </div>
+                 </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="/js/app.js"></script>
+
+    <!-- TradingView Widget Script -->
+    <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+    <script type="text/javascript">
+        // Initialize TradingView Widget
+        let tvWidget = null;
+        let currentSymbol = 'BINANCE:BTCUSDT';
+
+        function initTradingViewWidget() {
+            const container = document.getElementById('tradingview_widget');
+            if (!container) return;
+
+            tvWidget = new TradingView.widget({
+                "autosize": true,
+                "symbol": currentSymbol,
+                "interval": "60",
+                "timezone": "Etc/UTC",
+                "theme": "dark",
+                "style": "1",
+                "locale": "uk",
+                "toolbar_bg": "#141414",
+                "enable_publishing": false,
+                "hide_top_toolbar": false,
+                "hide_legend": false,
+                "save_image": false,
+                "container_id": "tradingview_widget",
+                "hide_volume": false,
+                "studies": [
+                    "Volume@tv-basicstudies"
+                ],
+                "overrides": {
+                    "paneProperties.background": "#080808",
+                    "paneProperties.backgroundType": "solid",
+                    "mainSeriesProperties.candleStyle.upColor": "#10B981",
+                    "mainSeriesProperties.candleStyle.downColor": "#EF4444",
+                    "mainSeriesProperties.candleStyle.wickUpColor": "#10B981",
+                    "mainSeriesProperties.candleStyle.wickDownColor": "#EF4444",
+                    "mainSeriesProperties.candleStyle.borderUpColor": "#10B981",
+                    "mainSeriesProperties.candleStyle.borderDownColor": "#EF4444"
+                }
+            });
+        }
+
+        // Fullscreen functionality
+        const chartPanel = document.getElementById('chartPanel');
+        const btnFullscreen = document.getElementById('btnFullscreen');
+        const btnCloseFullscreen = document.getElementById('btnCloseFullscreen');
+
+        btnFullscreen.addEventListener('click', function() {
+            chartPanel.classList.add('fullscreen');
+            btnFullscreen.style.display = 'none';
+            btnCloseFullscreen.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        });
+
+        btnCloseFullscreen.addEventListener('click', function() {
+            chartPanel.classList.remove('fullscreen');
+            btnFullscreen.style.display = 'flex';
+            btnCloseFullscreen.style.display = 'none';
+            document.body.style.overflow = '';
+        });
+
+        // ESC key to exit fullscreen
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && chartPanel.classList.contains('fullscreen')) {
+                btnCloseFullscreen.click();
+            }
+        });
+
+        // Symbol selector - click on market items to change chart
+        document.querySelectorAll('.market-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.market-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+
+                const ticker = this.querySelector('.coin-ticker').textContent;
+                const symbolMap = {
+                    'BTC': 'BINANCE:BTCUSDT',
+                    'ETH': 'BINANCE:ETHUSDT',
+                    'SOL': 'BINANCE:SOLUSDT',
+                    'DOGE': 'BINANCE:DOGEUSDT',
+                    'ADA': 'BINANCE:ADAUSDT'
+                };
+
+                currentSymbol = symbolMap[ticker] || 'BINANCE:BTCUSDT';
+                document.getElementById('currentSymbol').textContent = ticker + '/USDT';
+
+                // Reinitialize widget with new symbol
+                document.getElementById('tradingview_widget').innerHTML = '';
+                initTradingViewWidget();
+            });
+        });
+
+        // Initialize widget on load
+        document.addEventListener('DOMContentLoaded', initTradingViewWidget);
+    </script>
+
+    <script>
+        // Account switcher functionality
+        async function loadAccountData() {
+            try {
+                const response = await fetch('/api/account/info', { credentials: 'include' });
+                if (response.ok) {
+                    const data = await response.json();
+                    updateAccountUI(data.activeAccount || 'demo', data.demoBalance, data.realBalance);
+                }
+            } catch (error) {
+                console.error('Failed to load account data:', error);
+            }
+        }
+
+        function updateAccountUI(account, demoBalance, realBalance) {
+            const demoBtn = document.getElementById('demoAccountBtn');
+            const realBtn = document.getElementById('realAccountBtn');
+            const balanceEl = document.getElementById('headerBalance');
+
+            if (account === 'demo') {
+                demoBtn.style.background = '#10B981';
+                demoBtn.style.color = 'white';
+                realBtn.style.background = 'transparent';
+                realBtn.style.color = 'var(--text-tertiary)';
+                balanceEl.textContent = `$${(demoBalance || 0).toFixed(2)}`;
+            } else {
+                demoBtn.style.background = 'transparent';
+                demoBtn.style.color = 'var(--text-tertiary)';
+                realBtn.style.background = 'var(--accent-primary)';
+                realBtn.style.color = 'white';
+                balanceEl.textContent = `$${(realBalance || 0).toFixed(2)}`;
+            }
+        }
+
+        function switchAccount(accountType) {
+            if (accountType === 'real') {
+                alert('Real account is not available yet. Coming soon!\n\nUse Demo account to practice trading.');
+                return;
+            }
+            loadAccountData();
+        }
+
+        document.addEventListener('DOMContentLoaded', loadAccountData);
+    </script>
+</body></html>
